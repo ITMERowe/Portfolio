@@ -28,6 +28,7 @@ dt { color:var(--accent); }
 .tabs { display:grid; gap:4px; }
 .tabs button { font:inherit; font-size:clamp(14px,1.1vw,18px); line-height:1.4; text-align:left; color:inherit; background:none; border:2px solid transparent; border-radius:14px; padding:.5em .7em; cursor:pointer; pointer-events:auto; transition:background-color var(--dur-1), border-color var(--dur-1); }
 .tabs b { display:block; }
+.tab-desc { display:none; }
 .tabs button:hover { background:#e8e8e8; }
 .tabs button[aria-pressed="true"] { border-color:var(--accent); background:#fff; }
 .final img { border-radius:22px; }
@@ -113,4 +114,8 @@ html.js { background:var(--ground, var(--brand)); transition:background-color va
   .tabs { grid-template-columns:repeat(5,auto); gap:0; justify-content:space-between; }
   .tabs button { font-size:0; padding:6px 7px; text-align:center; }
   .tabs b { font-size:13px; }
+  /* Segmented row on one track, the chosen tab's description below it */
+  .tabs { background:rgb(255 255 255 / .06); border-radius:16px; padding:4px; }
+  html[data-light] .tabs { background:#e8e8e8; }
+  .tab-desc { display:block; min-height:4.2em; margin-top:12px; font-size:clamp(14px,3.6vw,18px); line-height:1.4; opacity:.85; }
 }

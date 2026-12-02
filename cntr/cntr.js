@@ -227,7 +227,13 @@ tabs.forEach((b) => b.addEventListener('click', () => {
   app.contentDocument?.querySelector(`.tabbar .tab[data-tab="${b.dataset.tab}"]`)?.click();
   markTab(b.dataset.tab);
 }));
-function markTab(id) { tabs.forEach((o) => o.setAttribute('aria-pressed', o.dataset.tab === id)); }
+function markTab(id) {
+  tabs.forEach((o) => o.setAttribute('aria-pressed', o.dataset.tab === id));
+  // Phones show only the tab names; the chosen tab's description sits under the row
+  const b = tabs.find((o) => o.dataset.tab === id);
+  if (b) document.getElementById('tab-desc').textContent = b.lastChild.textContent;
+}
+markTab(tabs[0].dataset.tab);
 // The app renders after its load event, so wait for a tile before the first action (deep links to part 2 or 3)
 app.addEventListener('load', () => {
   followTheme();
