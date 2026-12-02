@@ -110,7 +110,7 @@ html.js { background:var(--ground, var(--brand)); transition:background-color va
 @media (max-aspect-ratio: 1/1) {
   .panel { padding-right:calc(var(--gutter) + 24px); }
   .facts dd, .tabs button, .panel p { font-size:clamp(13px,3.4vw,20px); }
-  .tabs { grid-template-columns:repeat(5,auto); }
-  .tabs button { font-size:0; padding:.4em; }
-  .tabs b { font-size:14px; }
+  .tabs { grid-template-columns:repeat(5,auto); gap:0; justify-content:space-between; }
+  .tabs button { font-size:0; padding:6px 7px; text-align:center; }
+  .tabs b { font-size:13px; }
 }
