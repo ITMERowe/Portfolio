@@ -114,6 +114,7 @@ function followTheme() {
   new MutationObserver(() => { if (!root.dataset.reveal) syncTheme(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (!document.startViewTransition || !doc.startViewTransition) return;
   doc.startViewTransition = (update) => {
+    if (performance.now() < quietUntil) { const done = Promise.resolve(update()); return { finished: done, ready: done, updateCallbackDone: done, skipTransition() {} }; }
     const sw = doc.getElementById('themeToggle').parentElement.getBoundingClientRect();
     const frame = app.getBoundingClientRect();
     const k = frame.width / app.clientWidth;
@@ -140,6 +141,7 @@ const done = {
 };
 const pending = () => want.sold !== done.sold || want.light !== done.light;
 let busy = false;
+let quietUntil = 0; // until then a theme switch plays no circle (the app starts it after its knob moves)
 let reachedSale = false;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -163,12 +165,23 @@ async function goTab(id) {
   await wait(450);
 }
 
+// Leaving part 3: back to dark at once and unseen (the fold blurs the screen), no tab trips, no circle over the page
+function quietDark() {
+  if (!done.light || want.light || !app.contentDocument?.querySelector('.tile')) return;
+  quietUntil = performance.now() + 1500;
+  const t = app.contentDocument.getElementById('themeToggle');
+  if (t && !t.checked) t.click(); // checked = dark
+  done.light = false;
+  matchApp();
+}
 async function act() {
+  quietDark();
   if (busy || !pending() || !app.contentDocument?.querySelector('.tile')) return; // not loaded: the load handler calls again
   busy = true;
   do await wait(500); while (step.moving); // never tap mid-fold; states only passed through are skipped
   while (pending()) {
     while (step.moving) await wait(200);
+    quietDark();
     if (want.light !== done.light) {
       const light = want.light;
       await goTab('settingsScreen');
