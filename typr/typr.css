@@ -118,7 +118,7 @@ kbd { min-width:38px; height:28px; padding:0 6px 2px; display:flex; align-items:
 .note { color:var(--muted); font-size:clamp(15px,1.25vw,20px); line-height:1.5; max-width:70ch; }
 
 /* Concept */
-.flows { display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,2vw,32px); }
+.flows { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(12px,2vw,32px); }
 .flow { border:1px solid var(--line); border-radius:10px; padding:clamp(14px,1.6vw,24px); }
 .flow.on { border-color:var(--accent); }
 .flow h3 { font-family:'Red Hat Display',sans-serif; font-weight:900; letter-spacing:-.03em; font-size:clamp(20px,2.2vw,34px); margin-bottom:.6em; }
@@ -195,7 +195,7 @@ html.js { background:var(--ground, var(--brand)); }
   .js .final { justify-content:space-between; }
   .js .final footer { margin-top:0; }
   .post .final footer p { font-size:2.7vw; }
-  .js .flows { grid-template-columns:1fr 1fr; }
+  .js .flows { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 }
 
 /* ?post and ?header: the same page as an image */
@@ -294,7 +294,7 @@ html.js { scroll-behavior:auto; }
 /* Part 2: call names in monospace under each step */
 .flow li { display:flex; flex-direction:column; gap:.15em; }
 .flow li b { font-weight:500; }
-.flow li code { color:var(--muted); font-size:.72em; line-height:1.35; }
+.flow li code { color:var(--muted); font-size:.72em; line-height:1.35; overflow-wrap:anywhere; }
 .flow.on li code { color:color-mix(in srgb, var(--accent) 70%, var(--light)); }
 .facts p b { font-weight:700; color:var(--light); }
 
@@ -318,3 +318,6 @@ html.js { scroll-behavior:auto; }
 @property --wk { syntax:'<number>'; inherits:false; initial-value:1; }
 @property --ground { syntax:'<color>'; inherits:false; initial-value:#161617; }
 .js body { background:none; }
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) { .flow li code { display:none; } }
+/* Short phones: part 2 is taller than the screen, so it scrolls inside itself (step.js lets inner scrollers keep the gesture) */
+@media (max-aspect-ratio: 1/1) { .js .panel.concept.on { overflow-y:auto; overscroll-behavior:contain; pointer-events:auto; } }

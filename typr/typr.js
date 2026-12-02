@@ -171,6 +171,7 @@ const remeasure = () => { measure(); schedule(); };
 addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', remeasure);
 slots.forEach((s) => new ResizeObserver(remeasure).observe(s));
+panels.forEach((p) => p.addEventListener('scroll', remeasure, { passive: true })); // the window follows a part scrolled inside itself
 document.fonts.ready.then(remeasure);
 addEventListener('hashchange', () => { const i = /^#p([1-4])$/.exec(location.hash); if (i) goTo(+i[1] - 1); });
 measure();
