@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Only the app's own files run or load; nothing goes to the network (inline style attributes are used). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>CNTR</title>
+    <script type="module" crossorigin src="./assets/index-CuEYyUZd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BtVtCgSw.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar-row">
+          <h1 class="page-title brand" id="sellTitle" aria-label="CNTR">CNTR</h1>
+          <div class="topbar-actions">
+            <button class="icon-btn icon-btn-soft" id="openProductEdit" type="button" title="Add product" data-i18n-title="add_product" aria-label="Add product" data-i18n-aria="add_product"><i data-icon="plus"></i></button>
+            <button class="icon-btn icon-btn-soft" id="sellMenuBtn" type="button" aria-expanded="false" aria-controls="sellMenu" title="Sell options" data-i18n-title="sell_options" aria-label="Sell options" data-i18n-aria="sell_options"><i data-icon="more"></i></button>
+            <div class="menu" id="sellMenu" hidden>
+              <label class="group-row" for="autoSortToggle">
+                <span class="group-row-label"><span data-i18n="auto_sort">Sort by best sellers</span><small data-i18n="auto_sort_hint">Turn off to drag tiles into your own order</small></span>
+                <span class="switch">
+                  <input type="checkbox" id="autoSortToggle" role="switch" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </span>
+              </label>
+              <label class="group-row" for="compactTilesToggle">
+                <span class="group-row-label"><span data-i18n="compact_tiles">Compact tiles</span></span>
+                <span class="switch">
+                  <input type="checkbox" id="compactTilesToggle" role="switch" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="hero" id="stats"></div>
+      </header>
+
+      <main class="content">
+        <p class="storage-alert" id="storageAlert" role="alert" hidden></p>
+        <section class="screen active" tabindex="-1" id="salesScreen">
+          <div class="sales-grid" id="grid"></div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="eventScreen">
+          <div class="page">
+            <div class="stack" id="eventCard"></div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="historyScreen">
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title" data-i18n="history">History</h1>
+            </div>
+            <div class="stack">
+              <button class="btn btn-secondary btn-block" id="compareEventsBtn" type="button"><i data-icon="chart"></i><span data-i18n="compare_events">Compare events</span></button>
+              <section class="card">
+                <div class="card-head"><h2 class="card-title" data-i18n="past_events">Past events</h2></div>
+                <div class="list" id="pastEventList"></div>
+              </section>
+              <section class="card">
+                <div class="card-head"><h2 class="card-title" data-i18n="recent_sales">Recent sales</h2></div>
+                <div class="list" id="historyRecentPurchase"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="pastEventScreen">
+          <div class="page">
+            <div class="page-header">
+              <button class="icon-btn back-btn" id="pastEventBackBtn" type="button" title="Back" data-i18n-title="back" aria-label="Back" data-i18n-aria="back"><i data-icon="arrow-left"></i></button>
+              <h1 class="page-title" id="pastEventTitle">Event</h1>
+              <button class="icon-btn" id="pastEventEditBtn" type="button" title="Edit event" data-i18n-title="edit_event" aria-label="Edit event" data-i18n-aria="edit_event"><i data-icon="pencil"></i></button>
+            </div>
+            <div class="stack" id="pastEventCard"></div>
+            <button class="btn btn-block btn-delete" id="pastEventDeleteBtn" type="button"><i data-icon="trash"></i><span data-i18n="delete_event">Delete event</span></button>
+            <div class="edit-bar" id="pastEventEditBar" hidden>
+              <button type="button" class="btn btn-secondary" id="pastEventCancelBtn" data-i18n="cancel">Cancel</button>
+              <button type="button" class="btn btn-primary" id="pastEventSaveBtn" data-i18n="save_changes">Save changes</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="compareEventScreen">
+          <div class="page">
+            <div class="page-header">
+              <button class="icon-btn back-btn" id="compareEventBackBtn" type="button" title="Back" data-i18n-title="back" aria-label="Back" data-i18n-aria="back"><i data-icon="arrow-left"></i></button>
+              <h1 class="page-title" data-i18n="compare_events">Compare events</h1>
+            </div>
+            <div id="compareEventCard"></div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="settingsScreen">
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title" data-i18n="settings">Settings</h1>
+            </div>
+            <div class="stack">
+              <section class="group" data-group="event">
+                <h2 class="group-title" data-i18n="event">Event</h2>
+                <div class="group-body">
+                  <label class="group-row" for="newDayToggle">
+                    <span class="group-row-label"><span data-i18n="settings.newDay">New day when the date changes</span><small data-i18n="settings.newDayText">On the first sale of a new date</small></span>
+                    <span class="switch">
+                      <input type="checkbox" id="newDayToggle" role="switch" />
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+              <section class="group" data-group="money">
+                <h2 class="group-title" data-i18n="money">Money</h2>
+                <div class="group-body">
+                  <label class="group-row" for="currencySelect">
+                    <span class="group-row-label" data-i18n="currency">Currency</span>
+                    <span class="select">
+                      <select id="currencySelect">
+                        <option value="IDR">IDR (Rp)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="SGD">SGD (S$)</option>
+                        <option value="AUD">AUD (A$)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="JPY">JPY (¥)</option>
+                        <option value="MYR">MYR (RM)</option>
+                      </select>
+                    </span>
+                  </label>
+                  <label class="group-row" for="compactMoneyToggle">
+                    <span class="group-row-label"><span data-i18n="compact_amounts">Compact amounts</span><small data-i18n="show_rp_1_5m_instead_of_rp_1_500_000">Show Rp 1,5M instead of Rp 1.500.000</small></span>
+                    <span class="switch">
+                      <input type="checkbox" id="compactMoneyToggle" role="switch" />
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+              <section class="group" data-group="looks">
+                <h2 class="group-title" data-i18n="settings.looks">Looks</h2>
+                <div class="group-body">
+                  <label class="group-row" for="themeToggle">
+                    <span class="group-row-label"><span id="themeLabel" data-i18n="settings.theme">Dark theme</span></span>
+                    <span class="switch">
+                      <input type="checkbox" id="themeToggle" role="switch" />
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <label class="group-row" for="languageSelect">
+                    <span class="group-row-label" data-i18n="settings.language">Language</span>
+                    <span class="select">
+                      <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="id">Bahasa Indonesia</option>
+                      </select>
+                    </span>
+                  </label>
+                </div>
+              </section>
+              <section class="group" data-group="sound">
+                <h2 class="group-title" data-i18n="sound">Sound</h2>
+                <div class="group-body">
+                  <label class="group-row" for="soundToggle">
+                    <span class="group-row-label"><span data-i18n="sound_effects">Sound effects</span></span>
+                    <span class="switch">
+                      <input type="checkbox" id="soundToggle" role="switch" />
+                      <span class="switch-track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+              <section class="group" data-group="sales">
+                <h2 class="group-title" data-i18n="sales_data">Sales data</h2>
+                <div class="group-body">
+                  <button class="group-row group-link" id="exportCsvBtn" type="button"><span class="group-icon"><i data-icon="csv"></i></span><span class="group-row-label"><span data-i18n="export_sales_as_csv">Export sales as CSV</span><small data-i18n="every_sale_for_a_spreadsheet_not_a_backu">For spreadsheets. Not a backup.</small></span><i data-icon="chevron-right"></i></button>
+                </div>
+              </section>
+              <section class="group" data-group="backup">
+                <h2 class="group-title" data-i18n="backup">Backup</h2>
+                <div class="group-body">
+                  <div class="group-row"><span class="group-row-label" data-i18n="last_backup">Last backup</span><span class="about-value" id="lastBackupText">Never</span></div>
+                  <button class="group-row group-link" id="exportBackupBtn" type="button"><span class="group-icon"><i data-icon="backup"></i></span><span class="group-row-label"><span data-i18n="export_backup">Export backup</span></span><i data-icon="chevron-right"></i></button>
+                  <button class="group-row group-link" id="restoreBackupBtn" type="button"><span class="group-icon"><i data-icon="restore"></i></span><span class="group-row-label"><span data-i18n="restore_from_backup">Restore from backup</span><small data-i18n="replaces_all_data_on_this_phone">Replaces all data on this phone</small></span><i data-icon="chevron-right"></i></button>
+                </div>
+                <input type="file" id="restoreFileInput" hidden />
+              </section>
+              <section class="group" data-group="about">
+                <div class="group-body">
+                  <button class="group-row group-link" id="openAboutMenuBtn" type="button"><span class="group-icon"><i data-icon="info"></i></span><span class="group-row-label" data-i18n="about">About</span><i data-icon="chevron-right"></i></button>
+                  <button class="group-row group-link" id="startTutorialBtn" type="button"><span class="group-icon"><i data-icon="tutorial"></i></span><span class="group-row-label"><span data-i18n="show_tutorial">Show tutorial</span></span><i data-icon="chevron-right"></i></button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="productHistoryScreen">
+          <div class="page">
+            <div class="page-header">
+              <h1 class="page-title" data-i18n="products">Products</h1>
+              <button class="icon-btn icon-btn-soft" id="productsAddBtn" type="button" title="Add product" data-i18n-title="add_product" aria-label="Add product" data-i18n-aria="add_product"><i data-icon="plus"></i></button>
+            </div>
+            <div class="stack" id="productHistoryList"></div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="aboutScreen">
+          <div class="page">
+            <div class="page-header">
+              <button class="icon-btn back-btn" id="aboutBackBtn" type="button" title="Back" data-i18n-title="back" aria-label="Back" data-i18n-aria="back"><i data-icon="arrow-left"></i></button>
+              <h1 class="page-title" data-i18n="about">About</h1>
+            </div>
+            <div class="stack">
+              <section class="group">
+                <div class="group-body">
+                  <div class="group-row"><span class="group-row-label">CNTR<small data-i18n="offline_sales_counter_for_booths">Offline sales counter for booths</small></span></div>
+                  <div class="group-row"><span class="group-row-label" data-i18n="version">Version</span><span class="about-value" id="aboutVersion"></span></div>
+                  <div class="group-row"><span class="group-row-label" data-i18n="license">License</span><span class="about-value">MIT © 2026 ITMERowe</span></div>
+                </div>
+              </section>
+              <section class="group">
+                <h2 class="group-title" data-i18n="privacy">Privacy</h2>
+                <div class="card about-text">
+                  <p data-i18n="cntr_has_no_account_server_ads_or_analyt">CNTR has no account, server, ads or analytics, and never uses the internet. What you record is stored on this phone and CNTR never sends it anywhere.</p>
+                  <p data-i18n="if_backup_is_turned_on_in_the_phone_s_se">If backup is turned on in the phone's settings, Android may include CNTR's data in the phone's own backup to your Google account.</p>
+                  <p data-i18n="a_file_leaves_the_phone_only_when_you_ex">A file leaves the phone only when you export a backup or CSV and choose where to send it.</p>
+                  <p data-i18n="uninstalling_cntr_or_clearing_its_data_d">Uninstalling CNTR or clearing its data deletes everything on the phone, so export a backup regularly.</p>
+                </div>
+              </section>
+              <section class="group">
+                <h2 class="group-title" data-i18n="open_source_software">Open-source software</h2>
+                <div class="card about-text">
+                  <p data-i18n="preact_mit_capacitor_and_its_plugins_mit">Preact (MIT), Capacitor and its plugins (MIT), Capacitor SQLite (MIT), Lucide icons (ISC), Plus Jakarta Sans font (SIL Open Font License 1.1).</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="productEditScreen">
+          <div class="page">
+            <div class="page-header">
+              <button class="icon-btn back-btn" id="closeEditBtn" type="button" title="Back" data-i18n-title="back" aria-label="Back" data-i18n-aria="back"><i data-icon="arrow-left"></i></button>
+              <h1 class="page-title" id="productEditTitle">Add product</h1>
+            </div>
+            <div class="form">
+              <div class="field color-field">
+                <div class="color-swatch" id="colorField" role="button" tabindex="0" aria-labelledby="colorFieldLabel editColorHex" aria-haspopup="dialog">
+                  <span class="sr-only" id="colorFieldLabel" data-i18n="color">Color</span>
+                  <span class="swatch-preview" aria-hidden="true">
+                    <span class="swatch-name" id="editPreviewName" data-i18n="product_name">Product name</span>
+                    <span class="swatch-price" id="editPreviewPrice"></span>
+                  </span>
+                  <span class="color-text" id="editColorHex">#F76495</span>
+                </div>
+                <div class="color-picker" id="colorPickerMenu" role="dialog" aria-label="Color picker" data-i18n-aria="color_picker">
+                  <div class="picker-hex" id="pickerHexCard">
+                    <label class="field-label" for="editColorHexInput" data-i18n="hex_code">Hex code</label>
+                    <input id="editColorHexInput" type="text" pattern="#?[A-Fa-f0-9]{6}" placeholder="#FF00AA" autocomplete="off" spellcheck="false" />
+                  </div>
+                  <div class="picker-surface" id="pickerSurface">
+                    <div class="picker-surface-thumb" id="pickerSurfaceThumb"></div>
+                  </div>
+                  <div class="hue-row">
+                    <span class="field-label" data-i18n="hue">Hue</span>
+                    <div class="hue-slider" id="hueSlider">
+                      <div class="hue-thumb" id="hueThumb"></div>
+                    </div>
+                    <span class="hue-value" id="hueValue">0°</span>
+                  </div>
+                  <div class="picker-presets">
+                    <button class="color-preset" type="button" style="--preset:#f76495" aria-label="Preset pink" data-i18n-aria="preset_pink"></button>
+                    <button class="color-preset" type="button" style="--preset:#ff4d4d" aria-label="Preset red" data-i18n-aria="preset_red"></button>
+                    <button class="color-preset" type="button" style="--preset:#f9b234" aria-label="Preset orange" data-i18n-aria="preset_orange"></button>
+                    <button class="color-preset" type="button" style="--preset:#51c43f" aria-label="Preset green" data-i18n-aria="preset_green"></button>
+                    <button class="color-preset" type="button" style="--preset:#30c7ff" aria-label="Preset cyan" data-i18n-aria="preset_cyan"></button>
+                    <button class="color-preset" type="button" style="--preset:#4f6eff" aria-label="Preset blue" data-i18n-aria="preset_blue"></button>
+                    <button class="color-preset" type="button" style="--preset:#b85dff" aria-label="Preset purple" data-i18n-aria="preset_purple"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="group-body">
+                <label class="group-row" for="editGroupToggle">
+                  <span class="group-row-label" data-i18n="product.group">Group with variants</span>
+                  <span class="switch">
+                    <input type="checkbox" id="editGroupToggle" role="switch" />
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+              </div>
+              <div class="form-part reveal" id="productFields">
+                <label class="field">
+                  <span class="field-label" data-i18n="name">Name</span>
+                  <input class="input input-lg" id="editName" maxlength="1000" type="text" placeholder="Product name" data-i18n-placeholder="product_name" autocomplete="off" />
+                </label>
+                <div class="field-row">
+                  <label class="field">
+                    <span class="field-label" id="editPriceLabel">Price</span>
+                    <input class="input" id="editPrice" type="text" inputmode="decimal" autocomplete="off" />
+                  </label>
+                  <label class="field">
+                    <span class="field-label" id="editCostLabel">Cost</span>
+                    <input class="input" id="editCost" type="text" inputmode="decimal" autocomplete="off" />
+                  </label>
+                </div>
+              </div>
+              <label class="field reveal" id="groupNameField" hidden>
+                <span class="field-label" data-i18n="product.groupName">Group name</span>
+                <input class="input input-lg" id="editGroup" maxlength="1000" type="text" placeholder="e.g. Poster" data-i18n-placeholder="product.groupPlaceholder" autocomplete="off" />
+              </label>
+              <div class="field">
+                <span class="field-label" id="editPaymentsLabel" data-i18n="payment_methods_pick_1_or_2">Payment methods · pick 1 or 2</span>
+                <div class="payment-options" id="editPayments" role="group" aria-labelledby="editPaymentsLabel"></div>
+              </div>
+              <div class="field variants reveal" id="variantsField" hidden>
+                <div class="variant-row variant-head" aria-hidden="true">
+                  <span class="field-label" data-i18n="product.variant">Variant</span>
+                  <span class="field-label" id="variantPriceLabel">Price</span>
+                  <span class="field-label" id="variantCostLabel">Cost</span>
+                </div>
+                <div class="variant-list" id="editVariants"></div>
+                <button class="btn btn-secondary add-variant" id="addVariantBtn" type="button"><i data-icon="plus"></i><span data-i18n="product.addVariant">Add variant</span></button>
+              </div>
+              <button class="btn btn-primary btn-block" id="saveProductBtn" type="button" data-i18n="save">Save</button>
+              <button class="btn btn-block btn-delete hold-delete" id="removeProductBtn" type="button" title="Hold to delete product" data-i18n-title="product.holdDelete" aria-label="Hold to delete product" data-i18n-aria="product.holdDelete"><i data-icon="trash"></i><span data-i18n="hold.hint">Hold to delete</span><span class="hold-fill" aria-hidden="true"><i data-icon="trash"></i><span data-i18n="hold.hint">Hold to delete</span></span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Main" data-i18n-aria="main">
+        <button class="tab" data-tab="eventScreen" type="button"><i data-icon="event"></i><span class="tab-label" data-i18n="event">Event</span></button>
+        <button class="tab" data-tab="productHistoryScreen" type="button"><i data-icon="package"></i><span class="tab-label" data-i18n="products">Products</span></button>
+        <button class="tab tab-primary active" data-tab="salesScreen" type="button" aria-current="page"><i data-icon="sell"></i><span class="tab-label" data-i18n="sell">Sell</span></button>
+        <button class="tab" data-tab="historyScreen" type="button"><i data-icon="history"></i><span class="tab-label" data-i18n="history">History</span></button>
+        <button class="tab" data-tab="settingsScreen" type="button"><i data-icon="settings"></i><span class="tab-label" data-i18n="settings">Settings</span></button>
+      </nav>
+
+      <div class="sheet-overlay" id="saveModalOverlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="saveModalTitle">Rename event</h2>
+            <button type="button" class="icon-btn" id="saveModalCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <p class="sheet-text" id="saveModalText">Name this event so you can find it later.</p>
+          <label class="field">
+            <span class="field-label" data-i18n="event_name">Event name</span>
+            <input class="input" id="saveModalInput" maxlength="1000" type="text" placeholder="Event name" data-i18n-placeholder="event_name" autocomplete="off" />
+          </label>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-secondary" id="saveModalCancelBtn" data-i18n="cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveModalSaveBtn">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-overlay" id="compareModalOverlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="compareModalTitle" data-i18n="compare_events">Compare events</h2>
+            <button type="button" class="icon-btn" id="compareModalCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <p class="sheet-text" data-i18n="select_exactly_2_events_to_compare">Select exactly 2 events to compare.</p>
+          <div class="checklist" id="compareModalList"></div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-secondary" id="compareModalCancelBtn" data-i18n="cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="compareModalConfirmBtn" data-i18n="compare">Compare</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-overlay" id="confirmModalOverlay">
+        <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalMessage">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="confirmModalTitle">Are you sure?</h2>
+            <button type="button" class="icon-btn" id="confirmModalCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <p class="sheet-text" id="confirmModalMessage"></p>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-secondary" id="confirmModalCancelBtn">Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirmModalConfirmBtn">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-overlay" id="expenseModalOverlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="expenseModalTitle">Add expense</h2>
+            <button type="button" class="icon-btn" id="expenseModalCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <label class="field">
+            <span class="field-label" data-i18n="name">Name</span>
+            <input class="input" id="eventCostName" maxlength="1000" type="text" placeholder="Expense name" data-i18n-placeholder="expense.namePlaceholder" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field-label" data-i18n="amount">Amount</span>
+            <input class="input" id="eventCostAmount" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+          </label>
+          <div class="field" id="expenseProductsField">
+            <div class="group-body">
+              <label class="group-row" for="expenseProductsToggle">
+                <span class="group-row-label"><span id="expenseProductsLabel" data-i18n="expense.products">For products</span><small data-i18n="expense.productsSub">Paid for stock, like a print run</small></span>
+                <span class="switch">
+                  <input type="checkbox" id="expenseProductsToggle" role="switch" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </span>
+              </label>
+            </div>
+            <div class="form-part reveal" id="expenseProductsBody" hidden>
+              <p class="field-hint" id="expenseProductsHint" data-i18n="expense.productsHint">Their item cost won't be counted again.</p>
+              <div class="checklist" id="expenseProducts" role="group" aria-labelledby="expenseProductsLabel" aria-describedby="expenseProductsHint"></div>
+            </div>
+          </div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-secondary" id="expenseModalCancelBtn" data-i18n="cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="addCostBtn">Add expense</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+/* Base: links, focus ring, scroll hygiene, a visually hidden live region. */
+a { color: inherit; font-weight: 700; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* No rubber-band, no scroll anchoring against fixed scenes */
+html { overscroll-behavior-y: none; overflow-anchor: none; }
+body { overflow-anchor: none; }
+
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+

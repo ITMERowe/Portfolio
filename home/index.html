@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio: programming and graphic design</title>
+<meta name="description" content="Programming and graphic design projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Red+Hat+Display:wght@900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./home.css">
+<!-- Arriving through the blue wipe: stay blue until home.js says the page is ready. The timeout covers a script that never runs. -->
+<script>try { if (Date.now() - sessionStorage.getItem('wiped') < 15000) { document.documentElement.classList.add('arriving'); setTimeout(() => document.documentElement.classList.remove('arriving'), 8000) } sessionStorage.removeItem('wiped') } catch {}</script>
+<!-- The text is added by script, so ask for its fonts now, and for the two card pictures. -->
+<script>for (const f of ["1em 'Bebas Neue'", "900 1em 'Red Hat Display'", "500 1em 'Red Hat Text'", "700 1em 'Red Hat Text'"]) document.fonts.load(f).catch(() => {})</script>
+<link rel="preload" as="image" href="/art/coscard-stack.png">
+<link rel="preload" as="image" href="/typr/dark.png">
+</head>
+<body>
+
+<div class="ring" id="ring" tabindex="0" role="listbox" aria-label="Projects. Turns by itself."></div>
+<main class="home">
+  <aside class="info" aria-label="About">
+    <h1 class="m-rise" id="name"></h1>
+    <nav class="types m-rise" id="types" aria-label="Project types" style="--m-delay:.08s"></nav>
+    <h2 class="statement" id="statement"></h2>
+    <p class="bio m-rise" id="bio" style="--m-delay:.2s"></p>
+    <div class="stats m-rise" id="stats" style="--m-delay:.24s"></div>
+    <ul class="stack m-rise" id="stack" aria-label="Stack" style="--m-delay:.28s"></ul>
+    <div class="links m-rise" id="links" style="--m-delay:.32s"></div>
+  </aside>
+
+  <section class="showcase" id="showcase" aria-label="Projects">
+  </section>
+</main>
+<div class="tip" id="tip" aria-hidden="true"><b id="tip-t"></b><span id="tip-s"></span></div>
+<div class="sr" aria-live="polite"><span id="pv-title"></span>. <span id="pv-pitch"></span></div>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="cover" id="cover" aria-hidden="true"></div>
+<script type="module" src="./home.js"></script>
+</body>
+</html>

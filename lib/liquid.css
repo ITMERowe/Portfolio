@@ -1,0 +1,33 @@
+/* Liquid pill behind list rows or segmented options (liquid.js). Items must sit above it: position:relative; z-index:1.
+   Variables: --lq-pill (fill, default currentColor), --lq-radius (default 999px). */
+.lq-host { position: relative; }
+.lq-pill { position: absolute; z-index: 0; border-radius: var(--lq-radius, 999px); background: var(--lq-pill, currentColor); pointer-events: none; }
+.lq-host[data-axis='y'] .lq-pill { left: 0; right: 0; top: var(--a, 0px); bottom: var(--b, 0px); }
+.lq-host[data-axis='x'] .lq-pill { top: 0; bottom: 0; left: var(--a, 0px); right: var(--b, 0px); }
+.lq-host[data-axis='xy'] .lq-pill { left: var(--a, 0px); right: var(--b, 0px); top: var(--c, 0px); bottom: var(--d, 0px); }
+
+/* The edge facing the new item springs first, the other 70 ms later (forward = down or right) */
+.lq-host.ready .lq-pill { --edge: var(--dur-liquid) var(--ease-liquid); }
+.lq-host.ready[data-axis='y'] .lq-pill { transition: top var(--edge), bottom var(--edge); }
+.lq-host.ready[data-axis='y'][data-dir='fwd'] .lq-pill { transition: bottom var(--edge), top var(--edge) 70ms; }
+.lq-host.ready[data-axis='y'][data-dir='back'] .lq-pill { transition: top var(--edge), bottom var(--edge) 70ms; }
+.lq-host.ready[data-axis='x'] .lq-pill { transition: left var(--edge), right var(--edge); }
+.lq-host.ready[data-axis='x'][data-dir='fwd'] .lq-pill { transition: right var(--edge), left var(--edge) 70ms; }
+.lq-host.ready[data-axis='x'][data-dir='back'] .lq-pill { transition: left var(--edge), right var(--edge) 70ms; }
+.lq-host.ready[data-axis='xy'] .lq-pill { transition: left var(--edge), right var(--edge), top var(--edge), bottom var(--edge); }
+.lq-host.ready[data-axis='xy'][data-dir='fwd'] .lq-pill { transition: right var(--edge), bottom var(--edge), left var(--edge) 70ms, top var(--edge) 70ms; }
+.lq-host.ready[data-axis='xy'][data-dir='back'] .lq-pill { transition: left var(--edge), top var(--edge), right var(--edge) 70ms, bottom var(--edge) 70ms; }
+
+/* Thins while stretched, swells on landing (across the stretch) */
+.lq-host[data-axis='y'][data-squash='a'] .lq-pill { animation: lq-squash-y-a var(--dur-liquid) var(--ease-out-q); }
+.lq-host[data-axis='y'][data-squash='b'] .lq-pill { animation: lq-squash-y-b var(--dur-liquid) var(--ease-out-q); }
+.lq-host[data-axis='x'][data-squash='a'] .lq-pill { animation: lq-squash-x-a var(--dur-liquid) var(--ease-out-q); }
+.lq-host[data-axis='x'][data-squash='b'] .lq-pill { animation: lq-squash-x-b var(--dur-liquid) var(--ease-out-q); }
+.lq-host[data-axis='xy'][data-squash='a'] .lq-pill { animation: lq-squash-x-a var(--dur-liquid) var(--ease-out-q); }
+.lq-host[data-axis='xy'][data-squash='b'] .lq-pill { animation: lq-squash-x-b var(--dur-liquid) var(--ease-out-q); }
+@keyframes lq-squash-y-a { 35% { scale: .94 1; } 75% { scale: 1.015 1; } }
+@keyframes lq-squash-y-b { 35% { scale: .94 1; } 75% { scale: 1.015 1; } }
+@keyframes lq-squash-x-a { 35% { scale: 1 .78; } 75% { scale: 1 1.05; } }
+@keyframes lq-squash-x-b { 35% { scale: 1 .78; } 75% { scale: 1 1.05; } }
+
+@media (prefers-reduced-motion: reduce) { .lq-host .lq-pill { transition: none !important; animation: none !important; } }

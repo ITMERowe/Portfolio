@@ -1,0 +1,116 @@
+@import '../lib/index.css';
+/* CNTR page. Structure follows DESIGN.md; the palette is the app's own (docs/DESIGN.md in the CNTR repo, dev). */
+:root {
+  --brand:#1e1e1e; --neutral:#f3f3f3; --accent:#fd6e6e; --ink:#1e1e1e; --on-accent:#2b0d0d; --light:#e7e7e7;
+  --bar-btn-bg:var(--accent); --bar-btn-fg:var(--on-accent); --pill-line:rgb(255 255 255 / .16); --dots-color:var(--light);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { background:var(--brand); }
+body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-weight:500; color:var(--light); -webkit-font-smoothing:antialiased; }
+code { font-family:Consolas,ui-monospace,monospace; font-size:.92em; }
+p, dd { font-size:clamp(15px,1.25vw,20px); line-height:1.5; max-width:65ch; }
+.disp { font-family:'Red Hat Display',system-ui,sans-serif; font-weight:900; letter-spacing:-.04em; line-height:.95; }
+h1, h2 { font-size:min(clamp(36px,10vw,110px),6.4svh); }
+h1 span { display:block; margin-top:.4em; font-size:max(.3em,16px); letter-spacing:-.02em; line-height:1.15; color:var(--accent); }
+
+/* Plain stacked page without JS (the app itself needs JS, so it stays hidden) */
+.panel { min-height:100svh; padding:calc(var(--gutter) + 48px) var(--gutter) var(--gutter); display:flex; flex-direction:column; gap:24px; }
+.cover, .concept { background:var(--brand); }
+.details { background:var(--neutral); color:var(--ink); }
+.final { background:var(--accent); color:var(--on-accent); }
+.text { display:flex; flex-direction:column; gap:clamp(12px,2.4vh,32px); }
+.slot { flex:1; min-height:0; }
+.phone, #track { display:none; }
+.note { color:#9d9d9d; }
+.facts { display:grid; gap:clamp(10px,2vh,24px); }
+dt, .tabs b { font-family:'Red Hat Display',sans-serif; font-weight:900; letter-spacing:-.03em; font-size:clamp(18px,2vw,32px); line-height:1.1; }
+dt { color:var(--accent); }
+.tabs { display:grid; gap:4px; }
+.tabs button { font:inherit; font-size:clamp(14px,1.1vw,18px); line-height:1.4; text-align:left; color:inherit; background:none; border:2px solid transparent; border-radius:14px; padding:.5em .7em; cursor:pointer; pointer-events:auto; transition:background-color var(--dur-1), border-color var(--dur-1); }
+.tabs b { display:block; }
+.tabs button:hover { background:#e8e8e8; }
+.tabs button[aria-pressed="true"] { border-color:var(--accent); background:#fff; }
+.final img { border-radius:22px; }
+.acts { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; }
+.acts a { font-weight:700; color:inherit; }
+.final .acts .btn { background:var(--ink); color:var(--accent); }
+
+.bar .lead { display:flex; align-items:center; gap:8px; }
+.bar .home { white-space:nowrap; }
+@media (max-width:600px) { .bar .lead .disp { display:none; } }
+html:not([data-light]):not([data-part="3"]) .bar .disp { background:var(--light); color:var(--ink); --pill-line:transparent; }
+html[data-light], html[data-part="3"] { --dots-color:var(--ink); }
+[data-part="3"] .bar .btn { background:var(--ink); color:var(--accent); }
+
+/* Scroll moves between four parts */
+/* Part 3 is dark until the device turns light; any part is light while the device is */
+.js .details { color:var(--light); }
+.js .tabs button:hover { background:rgb(255 255 255 / .06); }
+.js .tabs button[aria-pressed="true"] { background:rgb(255 255 255 / .09); }
+html[data-light] .panel { color:var(--ink); }
+html[data-light] dt { color:var(--ink); }
+html[data-light] h1 span { color:#b3262e; }
+html[data-light] .note { color:#555; }
+html[data-light] .tabs button:hover { background:#e8e8e8; }
+html[data-light] .tabs button[aria-pressed="true"] { background:#fff; }
+/* The theme circle (cntr.js): the app's own timing and curve, across the whole page */
+html[data-reveal], html[data-reveal] * { transition:none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+html[data-reveal="grow"]::view-transition-new(root) { animation:reveal .42s cubic-bezier(.4,0,.2,1) both; }
+html[data-reveal="shrink"]::view-transition-old(root) { z-index:1; animation:reveal .42s cubic-bezier(.4,0,.2,1) reverse both; }
+@keyframes reveal { from { clip-path:circle(0 at var(--reveal-x) var(--reveal-y)); } to { clip-path:circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y)); } }
+html.js { background:var(--ground, var(--brand)); transition:background-color var(--dur-3); }
+.js main { position:fixed; inset:0; pointer-events:none; }
+.js .panel { position:fixed; inset:0; min-height:0; background:none; overflow:hidden; visibility:hidden; }
+.js .panel.on { visibility:visible; }
+.js .panel a { pointer-events:auto; }
+.js #track { display:block; height:400svh; }
+
+/* The foldable, on the iPhone Duo's footprint (84.1 x 117.8 mm closed, 164.6 x 117.8 mm open) at 5.637px per mm, with no camera hole.
+   An inward book fold: the cover screen is outside, and the cover swings out toward the viewer to show the inner screen.
+   Closed it is 474 x 664, open 928 x 664, hinge at x = 464. Screens: cover 436 x 636, inner 890 x 626. cntr.js drives the fold. */
+.js .phone { display:block; position:fixed; left:0; top:0; z-index:2; width:928px; height:664px; transform-origin:0 0; --app-bg:#1e1e1e; }
+.phone::before { content:''; position:absolute; inset:0 0 0 var(--xl, 454px); border-radius:46px; box-shadow:0 24px 70px rgb(0 0 0 / .4); }
+.base, .leaf { position:absolute; left:464px; top:0; width:464px; height:664px; border:3px solid transparent; border-radius:var(--hr, 8px) 46px 46px var(--hr, 8px); background:linear-gradient(#060606 0 0) padding-box, linear-gradient(160deg, #4a4a4f, #151517 48%, #34343a) border-box; filter:brightness(var(--lit, 1)); }
+.leaf { transform-origin:0 50%; }
+/* Inner-screen placeholder, inside the frame: what shows before the live screen gets there (the leaf's is seen mirrored) */
+.base::before, .leaf.inside::before { content:''; position:absolute; inset:16px 16px 16px -3px; border-radius:0 27px 27px 0; background:var(--app-bg); }
+/* The closed spine */
+.base { box-shadow:calc(-1 * var(--spine, 10px)) 0 0 #1c1c1f; }
+/* Flat: one slab, so no seam runs down the middle */
+.phone.flat .base { left:0; width:928px; border-radius:46px; }
+.phone.flat .base::before { inset:16px; border-radius:27px; }
+.phone.flat .leaf { visibility:hidden; }
+/* The one live screen. It is never moved in the DOM (that would reload the app). */
+.screen { position:absolute; left:478px; top:14px; width:436px; height:636px; border-radius:32px; overflow:hidden; background:var(--app-bg); transform-origin:-14px 50%; filter:brightness(var(--lit, 1)); }
+.phone.inner .screen { left:19px; top:19px; width:890px; height:626px; border-radius:27px; }
+.screen iframe { display:block; width:100%; height:100%; border:0; }
+.screen::after { content:''; position:absolute; inset:0; background:var(--app-bg); opacity:var(--veil, 0); pointer-events:none; }
+/* Glass reflection: two soft diagonal bands. It slides as the device moves (--glare, set by cntr.js) and never takes taps. */
+.screen::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .055) 44%, rgb(255 255 255 / .015) 56%, transparent 57%, transparent 66%, rgb(255 255 255 / .03) 70%, transparent 78%) var(--glare, 50%) 0 / 220% 100%; }
+.crease { position:absolute; left:454px; top:19px; bottom:19px; width:20px; background:linear-gradient(90deg, transparent, rgb(0 0 0 / .025), transparent); pointer-events:none; opacity:var(--crease, 0); }
+/* A finger's tap: it appears where the tap lands and fades. It never travels. */
+.ripple { position:absolute; z-index:1; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; background:rgb(253 110 110 / .55); box-shadow:0 0 0 2px #fff; opacity:0; pointer-events:none; }
+
+@media (min-aspect-ratio: 1/1) {
+  .panel { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(24px,4vw,72px); }
+  .js .panel { grid-template-rows:minmax(0,1fr); }
+  .text { align-self:center; }
+  h1, .final h2 { font-size:min(5.4vw,11svh); }
+  .concept h2, .details h2 { font-size:min(3.6vw,8svh); }
+  /* Unfolded, the device needs the wider column */
+  .concept, .details { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:clamp(20px,2.6vw,56px); padding-right:calc(var(--gutter) + 24px); }
+  /* Parts 2 and 3: device on the left, text on the right (clear of the page dots) */
+  .concept .slot, .details .slot { order:-1; }
+  .concept .text, .details .text { gap:clamp(8px,2vh,24px); }
+  .facts { gap:clamp(8px,1.6vh,20px); }
+  .concept dd, .tabs button { font-size:clamp(13px,min(1.1vw,2svh),18px); line-height:1.4; }
+  .concept dt, .tabs b { font-size:clamp(17px,min(1.8vw,3.4svh),30px); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .panel { padding-right:calc(var(--gutter) + 24px); }
+  .facts dd, .tabs button, .panel p { font-size:clamp(13px,3.4vw,20px); }
+  .tabs { grid-template-columns:repeat(5,auto); }
+  .tabs button { font-size:0; padding:.4em; }
+  .tabs b { font-size:14px; }
+}

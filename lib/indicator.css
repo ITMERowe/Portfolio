@@ -1,0 +1,21 @@
+/* Part indicator: a liquid pill (indicator.js). Technique from CNTR: the pill is placed by its two edges, each edge springs,
+   the edge facing the new position leaves first and the other 70 ms later, so it stretches across the gap; it thins while
+   stretched and swells on landing. The dots between are pushed along on the same spring, so every gap stays equal.
+   <nav class="dots" id="dots" aria-label="Parts"></nav>   (buttons and the pill are built by createIndicator)
+   Reads --dots-color (set it per ground). */
+.dots { position: fixed; right: calc(var(--gutter) * .5); top: 50%; transform: translateY(-50%); z-index: 6; width: 22px; color: var(--dots-color); transition: color .25s ease-out; }
+.dots button { position: absolute; left: 0; top: var(--t, 0px); display: block; width: 22px; height: var(--h, 22px); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.dots button::before { content: ''; position: absolute; left: 7px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: color-mix(in srgb, currentColor 45%, transparent); transition: background-color .2s; }
+.dots button:hover::before { background: color-mix(in srgb, currentColor 75%, transparent); }
+.dots button:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; border-radius: 50%; }
+.dots.ready button { transition: top var(--dur-liquid) var(--ease-liquid), height var(--dur-liquid) var(--ease-liquid); }
+.dots .pill { position: absolute; left: 7px; width: 8px; top: var(--top, 0px); bottom: var(--bottom, 66px); border-radius: 999px; background: currentColor; pointer-events: none; }
+.dots.ready .pill { --edge: var(--dur-liquid) var(--ease-liquid); transition: top var(--edge), bottom var(--edge); }
+.dots.ready[data-dir='down'] .pill { transition: bottom var(--edge), top var(--edge) 70ms; }
+.dots.ready[data-dir='up'] .pill { transition: top var(--edge), bottom var(--edge) 70ms; }
+.dots[data-squash='a'] .pill { animation: pill-squash-a var(--dur-liquid) var(--ease-out-q); }
+.dots[data-squash='b'] .pill { animation: pill-squash-b var(--dur-liquid) var(--ease-out-q); }
+@keyframes pill-squash-a { 35% { scale: .78 1; } 75% { scale: 1.05 1; } }
+@keyframes pill-squash-b { 35% { scale: .78 1; } 75% { scale: 1.05 1; } }
+.post .dots, .header .dots { display: none; }
+@media (prefers-reduced-motion: reduce) { .dots { transition: none; } .dots button, .dots .pill, .dots.ready button { transition: none !important; animation: none !important; } }

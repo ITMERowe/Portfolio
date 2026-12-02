@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNTR: offline sales counter for convention booths</title>
+<meta name="description" content="CNTR is an offline sales counter for booths at conventions and pop-up events. Tap to record a sale and see net profit after booth expenses. No account, no server, MIT license.">
+<link rel="icon" href="../cntr/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./cntr.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="bar"><span class="lead"><a class="btn home" href="../home/">&larr; Home</a><span class="disp" data-type="programming">Programming</span></span><a class="btn" href="https://github.com/ITMERowe/CNTR/tree/dev" rel="noopener">View CNTR on GitHub</a></header>
+
+<main>
+  <section class="panel cover" data-at="0">
+    <div class="text">
+      <h1 class="disp m-rise">Count every sale<br>at your booth.<span>CNTR. Offline. For conventions and pop-ups.</span></h1>
+      <p class="m-rise" style="--m-delay:.1s">Tap a payment button to record a sale. CNTR keeps today&rsquo;s total, the event total day by day, and your net profit after booth expenses.</p>
+      <p class="note m-rise" style="--m-delay:.2s">This is the real app, built from CNTR 0.1.2, with sample data. Tap it. Sales stay in your browser.</p>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="panel concept" data-at="1">
+    <div class="text">
+      <h2 class="disp">One tap,<br>one sale</h2>
+      <dl class="facts">
+        <div><dt>Sell</dt><dd>One colored tile per product, with a large button for each of its 1 or 2 payment methods: Cash, QRIS, Transfer, Card or E-wallet. A small &minus; undoes the last sale of that kind.</dd></div>
+        <div><dt>Count</dt><dd>A sale keeps the price it was sold at. Expenses such as booth fees and transport come off the net profit.</dd></div>
+        <div><dt>Keep</dt><dd>No server, account or internet. On Android the data sits in an SQLite database on the phone. Uninstalling deletes whatever you haven&rsquo;t exported.</dd></div>
+      </dl>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="panel details" data-at="2">
+    <div class="text">
+      <h2 class="disp">Around the<br>counter</h2>
+      <div class="tabs">
+        <button type="button" data-tab="salesScreen" aria-pressed="true"><b>Sell</b>Today&rsquo;s revenue and profit above the tiles. Group variants into one tile, hold a tile to reorder.</button>
+        <button type="button" data-tab="eventScreen" aria-pressed="false"><b>Event</b>Net profit first, then revenue, expenses, the payment mix and each product. Multi-day events keep one running total.</button>
+        <button type="button" data-tab="productHistoryScreen" aria-pressed="false"><b>Products</b>Name, price, cost, color and payment methods. Deleting a product never deletes its sales.</button>
+        <button type="button" data-tab="historyScreen" aria-pressed="false"><b>History</b>Open, edit or compare past events.</button>
+        <button type="button" data-tab="settingsScreen" aria-pressed="false"><b>Settings</b>8 currencies, light or dark, English or Bahasa Indonesia, backup to JSON and sales export to CSV.</button>
+      </div>
+    </div>
+    <div class="slot"></div>
+  </section>
+
+  <section class="panel final" data-at="3">
+    <div class="text">
+      <img src="../cntr/logo.svg" alt="" width="96" height="96">
+      <h2 class="disp">Running a booth?<br>Count with CNTR.</h2>
+      <p>Free and open source, MIT license. Android 7.0 or newer; the first Google Play release is being prepared. iOS is not built or tested.</p>
+      <span class="acts"><a class="btn" href="https://github.com/ITMERowe/CNTR/tree/dev" rel="noopener">View CNTR on GitHub</a><a class="m-link" href="https://github.com/ITMERowe/CNTR/blob/dev/PRIVACY.md" rel="noopener">Read the privacy policy</a></span>
+    </div>
+    <div class="slot"></div>
+  </section>
+</main>
+
+<div class="phone" id="phone">
+  <div class="base" aria-hidden="true"></div>
+  <div class="leaf" id="leaf" aria-hidden="true"></div>
+  <div class="screen" id="screen"><iframe id="app" title="CNTR app, running with sample data"></iframe><i class="ripple" id="ripple" aria-hidden="true"></i></div>
+  <i class="crease" aria-hidden="true"></i>
+</div>
+<nav class="dots" id="dots" aria-label="Parts"></nav>
+<div id="track" aria-hidden="true"></div>
+<p class="sr" id="live" aria-live="polite"></p>
+<script type="module" src="./cntr.js"></script>
+<script type="module" src="../lib/go-home.js"></script>
+</body>
+</html>

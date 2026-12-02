@@ -1,0 +1,22 @@
+/* Tokens shared by every component: spacing and motion. Edit here and every page changes. */
+:root {
+  --gutter: clamp(20px, 3.4vw, 56px);
+
+  /* Durations */
+  --dur-1: 150ms;   /* immediate feedback */
+  --dur-2: 280ms;   /* routine state change */
+  --dur-3: 420ms;   /* layout or view change */
+  --dur-liquid: 340ms; /* pills and switch knobs */
+
+  /* Easing. Enter with ease-out, leave with ease-in; the spring is for liquid pills and knobs only. */
+  --ease-out-q: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-q: cubic-bezier(0.4, 0, 1, 1);
+  --ease-emphasis: cubic-bezier(0.34, 1.25, 0.64, 1);
+  /* Spring (0.3 s, bounce 0.3) as a curve: overshoots 4.6% and settles. From CNTR (dev branch, src/style.css:63). */
+  --ease-liquid: cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-liquid: linear(0, 0.051 5%, 0.173 10%, 0.327 15%, 0.485 20%, 0.632 25%, 0.756 30%, 0.856 35%, 0.931 40%, 0.984 45%, 1.018 50%, 1.037 55%, 1.045 60%, 1.046 65%, 1.042 70%, 1.035 75%, 1.028 80%, 1.021 85%, 1.015 90%, 1.009 95%, 1);
+  }
+}

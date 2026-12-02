@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component library</title>
+<meta name="description" content="Live catalog of the components every project page shares: bar and pill, button, liquid page indicator, liquid switch, motion, cursor, highlight cycle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./catalog.css">
+</head>
+<body>
+<main class="cat">
+  <header class="cat-head">
+    <p class="cat-kicker">Design Maker</p>
+    <h1 class="disp">Component library</h1>
+    <p class="lead">Everything here is shared by every project page. Change a file in <code>site/lib/</code> and every page changes. Each project only supplies colours and its own content. See <code>lib/README.md</code> and <code>DESIGN.md</code>.</p>
+  </header>
+
+  <section class="demo-group">
+    <h2>Bar and project-type pill</h2>
+    <p>One pill that names the project <em>type</em> (not the project), one action. Colours come from <code>--ink</code>, <code>--light</code>, <code>--bar-btn-bg</code>, <code>--bar-btn-fg</code>.</p>
+    <div class="stage dark"><header class="bar demo-bar"><span class="disp" data-type="programming">Programming</span><a class="btn" href="#">Download</a></header></div>
+    <div class="stage light"><header class="bar demo-bar"><span class="disp" data-type="graphic-design">Graphic design</span><a class="btn" href="#">Commission</a></header></div>
+    <div class="stage accent"><header class="bar demo-bar"><span class="disp" data-type="professional">Professional</span><a class="btn" href="#">Get in touch</a></header></div>
+  </section>
+
+  <section class="demo-group">
+    <h2>Button</h2>
+    <p>One pill shape. Lifts on hover, presses on click.</p>
+    <div class="row-demo"><a class="btn" href="#">Download</a><a class="btn btn-alt" href="#">Secondary</a></div>
+  </section>
+
+  <section class="demo-group">
+    <h2>Liquid page indicator</h2>
+    <p>Technique from CNTR. The pill is placed by two edges that spring separately (the leading edge first, the other 70 ms later), thins while stretched, swells on landing, and the dots between are pushed along so every gap stays 14 px.</p>
+    <div class="stage dark tall"><nav class="dots demo-dots" id="demo-dots" aria-label="Demo parts"></nav>
+      <div class="controls"><button type="button" data-go="0">1</button><button type="button" data-go="1">2</button><button type="button" data-go="2">3</button><button type="button" data-go="3">4</button><button type="button" id="rand">Random</button></div>
+    </div>
+  </section>
+
+  <section class="demo-group">
+    <h2>Liquid switch</h2>
+    <p>The knob springs, the fill grows behind it, the knob stretches like a drop. Colours by variable: <code>--lq-on</code>, <code>--lq-off</code>, <code>--lq-edge</code>, <code>--lq-knob</code>, <code>--lq-knob-on</code>.</p>
+    <div class="row-demo"><button class="lq-switch" role="switch" aria-checked="false" aria-label="Demo switch one"><i></i></button><button class="lq-switch" role="switch" aria-checked="true" aria-label="Demo switch two"><i></i></button></div>
+  </section>
+
+  <section class="demo-group">
+    <h2>Motion utilities</h2>
+    <p>Entrances play once (<code>m-rise</code>, <code>m-fade</code>), links draw their underline (<code>m-link</code>), pressables lift (<code>m-lift</code>). All off under reduced motion.</p>
+    <div class="row-demo"><button type="button" id="replay" class="btn">Replay entrance</button><span class="m-rise demo-chip" id="chip1">m-rise</span><span class="m-rise demo-chip" id="chip2" style="--m-delay:.12s">m-rise, delayed</span><span class="m-fade demo-chip" id="chip3" style="--m-delay:.24s">m-fade</span><a class="m-link" href="#">m-link</a><span class="m-lift demo-chip" tabindex="0">m-lift</span></div>
+  </section>
+
+  <section class="demo-group">
+    <h2>Collaborator cursor and arc</h2>
+    <p>One coloured arrow, always the same size and angle, so it cannot be mistaken for the visitor's pointer. <code>arc()</code> bows a path sideways like a hand.</p>
+    <div class="stage light tall" id="cursor-stage"><button type="button" id="run-cursor" class="btn">Run a scene</button></div>
+  </section>
+
+  <section class="demo-group">
+    <h2>Highlight cycle</h2>
+    <p>Lights each item in turn. Hover takes over, and when you leave the cycle continues from that item. A tap pins an item for a few seconds. Reduced motion: no cycling.</p>
+    <ul class="cycle-list" id="cycle-list"><li data-n="1">Speed</li><li data-n="2">Start delay</li><li data-n="3">Saved texts</li><li data-n="4">Shortcuts</li></ul>
+  </section>
+</main>
+<script type="module" src="./catalog.js"></script>
+</body>
+</html>

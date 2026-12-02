@@ -1,0 +1,7 @@
+/* A collaborator's cursor (cursor.js), not the visitor's: one coloured arrow, always the same size and angle (Figma
+   multiplayer style), so it cannot be mistaken for the visitor's own pointer. Colour: --cursor (default #ff2e63). */
+.lib-cursor { position: fixed; left: 0; top: 0; width: 26px; height: 26px; margin: -4px 0 0 -5px; z-index: 7; pointer-events: none; opacity: 0; transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0); transition: opacity .15s; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .3)); }
+.lib-cursor.on { opacity: 1; }
+.lib-cursor svg { display: block; width: 100%; height: 100%; }
+.lib-cursor path { fill: var(--cursor, #ff2e63); }
+.header .lib-cursor, .post .lib-cursor { display: none; }

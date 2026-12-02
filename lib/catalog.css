@@ -1,0 +1,34 @@
+/* The catalog page's own look. The components come from the library; nothing here is shared with project pages. */
+@import './index.css';
+:root { --ink: #161617; --light: #f2f2f2; --accent: #ff2e63; --bar-btn-bg: var(--accent); --bar-btn-fg: #1f0710; --pill-line: transparent; --dots-color: var(--light); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Red Hat Text', system-ui, sans-serif; font-weight: 500; color: var(--ink); background: #ececec; -webkit-font-smoothing: antialiased; }
+.disp { font-family: 'Red Hat Display', system-ui, sans-serif; font-weight: 900; letter-spacing: -.04em; line-height: .95; }
+code { font-family: Consolas, 'Cascadia Mono', ui-monospace, monospace; font-size: .92em; background: rgb(0 0 0 / .07); padding: .1em .35em; border-radius: 4px; }
+.cat { max-width: 980px; margin: 0 auto; padding: 56px var(--gutter) 96px; }
+.cat-head { margin-bottom: 56px; }
+.cat-kicker { font-weight: 700; color: #6a6a6a; margin-bottom: 12px; }
+.cat h1 { font-size: clamp(44px, 8vw, 96px); margin-bottom: 20px; }
+.lead { font-size: 18px; line-height: 1.5; max-width: 62ch; }
+.demo-group { margin-bottom: 56px; }
+.demo-group h2 { font-family: 'Red Hat Display', sans-serif; font-weight: 900; letter-spacing: -.03em; font-size: 30px; margin-bottom: 8px; }
+.demo-group > p { max-width: 70ch; line-height: 1.5; margin-bottom: 16px; color: #3b3b3b; }
+.stage { position: relative; border-radius: 14px; padding: 22px; margin-bottom: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 84px; }
+.stage.tall { min-height: 260px; }
+.stage.dark { background: #161617; --ink: #161617; --light: #f2f2f2; --dots-color: #f2f2f2; color: #f2f2f2; }
+.stage.light { background: #e8e8e8; --ink: #161617; --light: #f2f2f2; --dots-color: #161617; }
+.stage.accent { background: #ff2e63; --ink: #161617; --light: #f2f2f2; --bar-btn-bg: #161617; --bar-btn-fg: #ff2e63; --dots-color: #161617; }
+.stage.dark .bar { --light: #161617; --ink: #f2f2f2; }
+.demo-bar { position: static; width: 100%; padding: 0; }
+.demo-dots { position: absolute; right: 24px; top: 50%; }
+.stage.dark .demo-dots { color: #f2f2f2; }
+.row-demo { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.btn-alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.controls button { font: inherit; font-weight: 700; padding: .45em .9em; border-radius: 999px; border: 0; background: #f2f2f2; color: #161617; cursor: pointer; }
+.demo-chip { display: inline-block; padding: .45em .9em; border-radius: 999px; background: #161617; color: #f2f2f2; font-weight: 700; }
+.lq-switch { color: #161617; --lq-edge: #8a8a8a; --lq-off: #e0e0e0; --lq-knob: #8a8a8a; }
+.cycle-list { list-style: none; display: grid; gap: 10px; max-width: 420px; }
+.cycle-list li { padding: 14px 18px; border-radius: 12px; background: #f6f6f6; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .18s, background-color .18s, opacity .18s; cursor: default; }
+.cycle-list li.hot { box-shadow: inset 0 0 0 2px #ff2e63; background: color-mix(in srgb, #ff2e63 10%, #f6f6f6); }
+.cycle-list:has(.hot) li:not(.hot) { opacity: .5; }

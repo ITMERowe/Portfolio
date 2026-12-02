@@ -1,0 +1,7 @@
+/* All projects, loaded directly: the home's light, dotted ground. */
+@import '../lib/index.css';
+@import './grid.css';
+:root { --ink:#10203d; --paper:#f3f0e9; --accent:#ff2e63; --bar-btn-bg:var(--ink); --bar-btn-fg:var(--paper); }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Red Hat Text',system-ui,sans-serif; font-weight:500; color:var(--ink); background:radial-gradient(rgb(16 32 61 / .12) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--paper); min-height:100svh; -webkit-font-smoothing:antialiased; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }

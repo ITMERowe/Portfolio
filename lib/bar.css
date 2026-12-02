@@ -1,0 +1,7 @@
+/* Bar: the project-type pill on the left, the page's one action on the right.
+   <header class="bar"><span class="disp" data-type="programming">Programming</span><a class="btn" href="...">Download</a></header>
+   Reads --ink, --light, --bar-btn-bg, --bar-btn-fg, --pill-line from the page. The pill sets its own font so it never
+   depends on a page's headline style. */
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter); pointer-events: none; }
+.bar .disp { font-family: 'Red Hat Display', system-ui, sans-serif; font-weight: 900; line-height: .95; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.01em; color: var(--light); background: var(--ink); padding: .3em .8em; border-radius: 999px; border: 1px solid var(--pill-line, transparent); }
+.bar .btn { pointer-events: auto; background: var(--bar-btn-bg); color: var(--bar-btn-fg); padding: .55em 1.1em; }

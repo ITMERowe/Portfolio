@@ -1,0 +1,6 @@
+/* Button: one pill shape everywhere. Reads --ink and --light from the page.
+   <a class="btn" href="...">Download</a> */
+.btn { display: inline-block; padding: .8em 1.5em; border-radius: 999px; background: var(--ink); color: var(--light); text-decoration: none; font-weight: 700; font-size: clamp(16px, 1.4vw, 20px); letter-spacing: -.01em; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }

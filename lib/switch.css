@@ -1,0 +1,13 @@
+/* Liquid switch. The knob springs on `left`, the accent fill grows behind it on the same curve, and the knob stretches like a
+   drop (switch.js plays the shape from a click). From CNTR (dev branch, switches.ts and style.css).
+   <button class="lq-switch" role="switch" aria-checked="false"><i></i></button>
+   Colours by variable: --lq-on (fill), --lq-off (track), --lq-edge (track outline), --lq-knob, --lq-knob-on, --lq-knob-ring. */
+.lq-switch { --lq-on: #ff2e63; --lq-off: color-mix(in srgb, currentColor 18%, transparent); --lq-edge: currentColor; --lq-knob: #9d9d9d; --lq-knob-on: #1f0710;
+  position: relative; display: block; flex: none; width: 44px; height: 26px; padding: 0; border: 1px solid var(--lq-edge); border-radius: 13px; cursor: pointer;
+  background: linear-gradient(var(--lq-on), var(--lq-on)) left / 0% 100% no-repeat var(--lq-off);
+  transition: background-size var(--dur-liquid) var(--ease-liquid), border-color .12s; }
+.lq-switch i { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--lq-knob); box-shadow: var(--lq-knob-ring, none); transition: left var(--dur-liquid) var(--ease-liquid), background-color .12s; }
+.lq-switch[aria-checked="true"] { background-size: 100% 100%; border-color: var(--lq-on); }
+.lq-switch[aria-checked="true"] i { left: 20px; background: var(--lq-knob-on); box-shadow: none; }
+.lq-switch:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .lq-switch, .lq-switch i { transition: none; } }

@@ -1,0 +1,11 @@
+/* The component library. Import this one file from a page's stylesheet: @import '../lib/index.css';
+   Each component also stands alone (import just indicator.css, for example). Docs: lib/README.md. Live catalog: /lib/ */
+@import './tokens.css';
+@import './base.css';
+@import './button.css';
+@import './bar.css';
+@import './indicator.css';
+@import './switch.css';
+@import './liquid.css';
+@import './motion.css';
+@import './cursor.css';
