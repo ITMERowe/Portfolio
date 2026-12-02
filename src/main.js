@@ -88,8 +88,8 @@ function start() {
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
   };
-  const frontArt = art(import.meta.env.BASE_URL + 'art/front.png'), packArt = art(import.meta.env.BASE_URL + 'art/pack.jpg');
-  const backArt = art(import.meta.env.BASE_URL + 'art/back.png', () => layers.forEach(l => l.paint()));
+  const frontArt = art('../art/front.webp'), packArt = art('../art/pack.webp');
+  const backArt = art('../art/back.webp', () => layers.forEach(l => l.paint()));
 
   const outline = new THREE.Shape();
   { const w = CW / 2, h = CH / 2, r = CR;
