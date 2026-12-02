@@ -58,7 +58,7 @@ p { font-size:clamp(15px,1.25vw,20px); line-height:1.5; }
 
 /* ---------- Right: light, dotted, the card arc ---------- */
 .showcase { position:relative; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; min-height:0; padding:calc(var(--gutter) + 56px) var(--gutter) var(--gutter); color:var(--ink); pointer-events:none; }
-.ring { position:fixed; inset:0; z-index:0; user-select:none; outline-offset:-4px; cursor:pointer; background:radial-gradient(rgb(16 32 61 / .12) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--paper); }
+.ring { position:fixed; inset:0; z-index:0; user-select:none; outline-offset:-4px; cursor:pointer; touch-action:pan-y; background:radial-gradient(rgb(16 32 61 / .12) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--paper); }
 
 /* The ground wipe that carries you into a project */
 .wipe { position:fixed; inset:0; z-index:20; pointer-events:none; clip-path:circle(0 at var(--wx,50%) var(--wy,50%)); }

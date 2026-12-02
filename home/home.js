@@ -59,10 +59,9 @@ const pinProject = (i, ms) => { select(i, { spinTo: false }); ringApi?.pinTo(i);
 
 // Empty slots in the ring: numbered placeholder cards, until there are real projects to put there
 const RING_SLOTS = 12;
-const PH_GROUNDS = ['#ff2e63', '#10203d', '#f3f0e9', '#2c6fd1'];
 function paintPlaceholder(k) {
   const c = document.createElement('canvas'); c.width = CW; c.height = CH;
-  const g = c.getContext('2d'), ground = PH_GROUNDS[k % PH_GROUNDS.length], dark = ground === '#10203d' || ground === '#2c6fd1' || ground === '#ff2e63';
+  const g = c.getContext('2d'), ground = '#d4d3cf', dark = false;
   g.beginPath(); g.roundRect(0, 0, CW, CH, 64); g.clip();
   g.fillStyle = ground; g.fillRect(0, 0, CW, CH);
   g.strokeStyle = dark ? 'rgba(243,240,233,.35)' : 'rgba(16,32,61,.3)'; g.lineWidth = 4; g.setLineDash([18, 18]); g.beginPath(); g.roundRect(52, 52, CW - 104, CH - 104, 36); g.stroke();
