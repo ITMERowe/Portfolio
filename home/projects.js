@@ -26,7 +26,8 @@ export const projects = [
   {
     id: 'cntr', type: 'programming', title: 'CNTR',
     pitch: 'An offline sales counter for convention booths.',
-    ground: '#fd6e6e', fg: '#2b0d0d', hero: '../cntr/mock.png', heroFit: 'window', href: '../cntr/',
+    ground: '#fd6e6e', fg: '#2b0d0d', wipe: '#1e1e1e', // the page itself opens dark
+    hero: '../cntr/mock.png', heroFit: 'window', href: '../cntr/',
     published: true, featured: true,
   },
 ];
