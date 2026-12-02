@@ -44,7 +44,7 @@ p, dd, .note { font-size:clamp(15px,1.25vw,20px); line-height:1.5; }
 .tile svg *, .tab svg * { stroke-width:1.3; }
 .tp button, .tp input, .tp textarea { font:inherit; color:inherit; }
 .tp-title { height:35px; flex:none; display:flex; align-items:center; padding-left:16px; }
-.logo { display:grid; place-items:center; width:20px; height:20px; border-radius:5px; background:#ff2e63; color:#1f0710; font-size:12px; font-weight:700; }
+.logo { width:20px; height:20px; border-radius:4.4px; }
 .word { margin-left:12px; font-weight:600; letter-spacing:4px; font-size:13px; }
 .sub { margin-left:10px; color:var(--t3); }
 .caps { margin-left:auto; display:flex; align-items:center; height:35px; }
