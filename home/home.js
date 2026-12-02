@@ -170,9 +170,9 @@ function openProject(p, x, y) {
   wipe.style.background = p.wipe || p.ground;
   wipe.style.setProperty('--wx', `${x}px`);
   wipe.style.setProperty('--wy', `${y}px`);
-  if (reduced) { location.href = p.href; return; }
-  wipe.classList.add('go');
-  setTimeout(() => { location.href = p.href; }, 560);
+  void wipe.offsetWidth; // start the circle at the tap, not slide its centre in from the middle
+  wipe.classList.add('go'); // reduced motion: a short fade instead of the circle (home.css)
+  setTimeout(() => { location.href = p.href; }, reduced ? 200 : 560);
 }
 
 $('stats').addEventListener('click', (e) => {
