@@ -1,6 +1,6 @@
 // Four parts; one foldable running the real CNTR build (public/cntr/app, from main, 0.1.2) travels between them.
 // An iPhone Duo-sized book fold: it opens for parts 2 and 3. The app's own breakpoints then give the side rail and two columns.
-import { createStepper, createIndicator, clamp01, lerp, easeInOutCubic, prefersReducedMotion } from '../lib/index.js';
+import { createStepper, createIndicator, createLiquidPill, clamp01, lerp, easeInOutCubic, prefersReducedMotion } from '../lib/index.js';
 import { seed } from './seed.js';
 
 const root = document.documentElement;
@@ -245,7 +245,10 @@ function markTab(id) {
   // Phones show only the tab names; the chosen tab's description sits under the row
   const b = tabs.find((o) => o.dataset.tab === id);
   if (b) document.getElementById('tab-desc').textContent = b.lastChild.textContent;
+  if (b) tabPill.set(tabs.indexOf(b));
 }
+const tabPill = createLiquidPill(document.querySelector('.tabs'), { axis: 'xy', items: () => tabs }); // shown on phones only (cntr.css)
+new ResizeObserver(() => tabPill.refresh()).observe(document.querySelector('.tabs'));
 markTab(tabs[0].dataset.tab);
 // The app renders after its load event, so wait for a tile before the first action (deep links to part 2 or 3)
 app.addEventListener('load', () => {

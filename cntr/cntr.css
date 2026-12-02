@@ -29,6 +29,7 @@ dt { color:var(--accent); }
 .tabs button { font:inherit; font-size:clamp(14px,1.1vw,18px); line-height:1.4; text-align:left; color:inherit; background:none; border:2px solid transparent; border-radius:14px; padding:.5em .7em; cursor:pointer; pointer-events:auto; transition:background-color var(--dur-1), border-color var(--dur-1); }
 .tabs b { display:block; }
 .tab-desc { display:none; }
+.tabs .lq-pill { display:none; }
 .tabs button:hover { background:#e8e8e8; }
 .tabs button[aria-pressed="true"] { border-color:var(--accent); background:#fff; }
 .final img { border-radius:22px; }
@@ -117,5 +118,10 @@ html.js { background:var(--ground, var(--brand)); transition:background-color va
   /* Segmented row on one track, the chosen tab's description below it */
   .tabs { background:rgb(255 255 255 / .06); border-radius:16px; padding:4px; }
   html[data-light] .tabs { background:#e8e8e8; }
+  /* CNTR's own tab pill: coral, moving like liquid between tabs */
+  .tabs .lq-pill { display:block; --lq-pill:var(--accent); --lq-radius:12px; }
+  .tabs button { position:relative; z-index:1; transition:color var(--dur-1); }
+  .js .tabs button[aria-pressed="true"], html[data-light] .tabs button[aria-pressed="true"] { border-color:transparent; background:none; color:var(--on-accent); }
+  .js .tabs button:hover { background:none; }
   .tab-desc { display:block; min-height:4.2em; margin-top:12px; font-size:clamp(14px,3.6vw,18px); line-height:1.4; opacity:.85; }
 }
