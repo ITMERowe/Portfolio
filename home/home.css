@@ -69,7 +69,7 @@ p { font-size:clamp(15px,1.25vw,20px); line-height:1.5; }
 @media (max-aspect-ratio: 1/1) {
   /* Phone: one screen, no scrolling. The info block takes the height, the ring is a short strip along the bottom. */
   html, body { height:100%; }
-  body { overflow:hidden; display:flex; flex-direction:column; }
+  body { overflow:visible; display:flex; flex-direction:column; } /* fits one screen anyway; hidden would block pull-to-refresh */
   .home { order:1; flex:none; display:block; height:auto; }
   .showcase, .stack { display:none; }
   .info { padding:max(16px, env(safe-area-inset-top)) var(--gutter) 18px; gap:10px; }
