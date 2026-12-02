@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio: programming and graphic design</title>
 <meta name="description" content="Programming and graphic design projects.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Red+Hat+Display:wght@900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/fonts.css">
 <link rel="stylesheet" href="./home.css">
 <!-- Arriving through the blue wipe: stay blue until home.js says the page is ready. The timeout covers a script that never runs. -->
 <script>try { if (Date.now() - sessionStorage.getItem('wiped') < 15000) { document.documentElement.classList.add('arriving'); setTimeout(() => document.documentElement.classList.remove('arriving'), 8000) } sessionStorage.removeItem('wiped') } catch {}</script>
@@ -15,6 +13,7 @@
 <script>for (const f of ["1em 'Bebas Neue'", "900 1em 'Red Hat Display'", "500 1em 'Red Hat Text'", "700 1em 'Red Hat Text'"]) document.fonts.load(f).catch(() => {})</script>
 <link rel="preload" as="image" href="/art/coscard-stack.webp">
 <link rel="preload" as="image" href="/typr/dark.png">
+<link rel="preload" as="image" href="/cntr/mock.webp">
 </head>
 <body>
 
