@@ -6,6 +6,7 @@ export default {
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        coscard: resolve(import.meta.dirname, 'coscard/index.html'),
         typr: resolve(import.meta.dirname, 'typr/index.html'),
         cntr: resolve(import.meta.dirname, 'cntr/index.html'),
         lib: resolve(import.meta.dirname, 'lib/index.html'),

@@ -14,7 +14,7 @@ export const projects = [
     id: 'coscard', type: 'graphic-design', title: 'Coscard: Tayama Edition',
     pitch: 'Cosplay business cards made to be flipped.',
     ground: '#fde100', fg: '#0d0c0e', wipe: '#d91e25', // the page itself opens red
-    hero: '../art/coscard-stack.png', heroFit: 'scene', href: '../',
+    hero: '../art/coscard-stack.png', heroFit: 'scene', href: '../coscard/',
     published: true, featured: true,
   },
   {
