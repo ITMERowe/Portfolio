@@ -72,6 +72,11 @@ html.js { background:var(--ground, var(--brand)); transition:background-color va
 .js main { position:fixed; inset:0; pointer-events:none; }
 .js .panel { position:fixed; inset:0; min-height:0; background:none; overflow:hidden; visibility:hidden; }
 .js .panel.on { visibility:visible; }
+/* Text and top buttons keep their own layers, so fading a part never redraws them: a phone drops whole frames of text otherwise */
+.js .panel { will-change:opacity; }
+.js .bar { will-change:transform; }
+/* The same for the device: without this a phone redraws it at every size on the way, and tiles of the app go missing */
+@media (pointer: coarse) { .js .phone, .js .screen, .js .cut, .js .screen iframe { will-change:transform; } }
 .js .panel a { pointer-events:auto; }
 .js #track { display:block; height:400svh; }
 

@@ -100,6 +100,7 @@ function fold(u, a, b, e, flight) {
 }
 
 let last = -1;
+let circle = null; // the theme circle while it plays: a swipe cuts it short
 
 // The app's tab bar moves between bottom and side when the screen resizes; it jumps there instead of animating
 let tabbarStill = 0;
@@ -107,7 +108,7 @@ function stillTabbar() {
   const doc = app.contentDocument;
   if (!doc?.head) return;
   const style = doc.getElementById('cntrPageStill') ?? doc.head.appendChild(Object.assign(doc.createElement('style'), { id: 'cntrPageStill' }));
-  style.textContent = '.tabbar, .tabbar * { transition: none !important; animation: none !important; }';
+  style.textContent = '.tabbar, .tabbar *, .tabbar::before, .tabbar *::before, .tabbar::after { transition: none !important; animation: none !important; }';
   clearTimeout(tabbarStill);
   tabbarStill = setTimeout(() => { style.textContent = ''; }, 600);
 }
@@ -117,7 +118,8 @@ const neutral = rootStyle.getPropertyValue('--neutral').trim();
 const isLight = () => app.contentDocument?.documentElement.dataset.theme === 'light';
 function paintGround() { root.style.setProperty('--ground', root.hasAttribute('data-light') ? neutral : grounds[Math.max(0, last)]); }
 function syncTheme() {
-  root.toggleAttribute('data-light', isLight() && last !== 3); // part 4 is always coral
+  // Part 4 is always coral. A page on the move never newly turns light: it would flash on the way past
+  root.toggleAttribute('data-light', isLight() && last !== 3 && (!step.moving || root.hasAttribute('data-light')));
   paintGround();
   matchApp();
 }
@@ -128,7 +130,8 @@ function followTheme() {
   new MutationObserver(() => { if (!root.dataset.reveal) syncTheme(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (!document.startViewTransition || !doc.startViewTransition) return;
   doc.startViewTransition = (update) => {
-    if (performance.now() < quietUntil) { const done = Promise.resolve(update()); return { finished: done, ready: done, updateCallbackDone: done, skipTransition() {} }; }
+    // No circle over a moving page either: it freezes a picture of the page, and the screen strobes
+    if (performance.now() < quietUntil || step.moving) { const done = Promise.resolve(update()); return { finished: done, ready: done, updateCallbackDone: done, skipTransition() {} }; }
     const sw = doc.getElementById('themeToggle').parentElement.getBoundingClientRect();
     const frame = app.getBoundingClientRect();
     const k = frame.width / app.clientWidth;
@@ -138,8 +141,8 @@ function followTheme() {
     root.style.setProperty('--reveal-y', `${y}px`);
     root.style.setProperty('--reveal-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
     root.dataset.reveal = isLight() ? 'shrink' : 'grow';
-    const transition = document.startViewTransition(async () => { await update(); syncTheme(); });
-    transition.finished.finally(() => { delete root.dataset.reveal; syncTheme(); });
+    const transition = circle = document.startViewTransition(async () => { await update(); syncTheme(); });
+    transition.finished.finally(() => { circle = null; delete root.dataset.reveal; syncTheme(); });
     return transition;
   };
 }
@@ -159,7 +162,8 @@ let quietUntil = 0; // until then a theme switch plays no circle (the app starts
 let reachedSale = false;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function tap(selector) {
+// Returns false when `still` stopped being true before the tap landed
+async function tap(selector, still = () => true) {
   const el = app.contentDocument.querySelector(selector);
   if (!el) return;
   if (!prefersReducedMotion()) {
@@ -169,7 +173,9 @@ async function tap(selector) {
     ripple.animate([{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 0.8, offset: 0.35 }, { opacity: 0, scale: 1.5 }], { duration: 520, easing: 'ease-out' });
     await wait(180);
   }
+  if (!still()) return false;
   el.click();
+  return true;
 }
 
 async function goTab(id) {
@@ -185,6 +191,8 @@ function quietDark() {
   quietUntil = performance.now() + 1500;
   const t = app.contentDocument.getElementById('themeToggle');
   if (t && !t.checked) t.click(); // checked = dark
+  // The app waits for its knob before changing colour, which would show after the fold lands. Change it now, under the blur
+  app.contentDocument.documentElement.dataset.theme = 'dark';
   done.light = false;
   matchApp();
 }
@@ -199,7 +207,12 @@ async function act() {
     if (want.light !== done.light) {
       const light = want.light;
       await goTab('settingsScreen');
-      if (app.contentDocument.getElementById('themeToggle')?.checked === light) await tap('#themeToggle'); // checked = dark
+      const still = () => want.light === light && !step.moving;
+      // Swiped on meanwhile: leave the theme alone and put the app back on Sell
+      if (!still() || (app.contentDocument.getElementById('themeToggle')?.checked === light && !await tap('#themeToggle', still))) { // checked = dark
+        await goTab('salesScreen');
+        continue;
+      }
       done.light = light;
       await wait(1100); // the knob, then the app's own circle
       matchApp();
@@ -246,7 +259,7 @@ function draw() {
   if (!step.moving) ind.set(s);
 }
 
-const step = createStepper({ stops: panels.map((_, i) => i / (n - 1)), ease: (t) => t, duration: (dp) => Math.min(1800, 500 + 1900 * dp), onStart: (i) => ind.set(i) });
+const step = createStepper({ stops: panels.map((_, i) => i / (n - 1)), ease: (t) => t, duration: (dp) => Math.min(1800, 500 + 1900 * dp), onStart: (i) => { circle?.skipTransition(); ind.set(i); } });
 const ind = createIndicator(document.getElementById('dots'), { count: n, onSelect: (i) => step.goTo(i) });
 
 // Part 3: each button opens that screen by pressing the app's own tab
