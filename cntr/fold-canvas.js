@@ -1,16 +1,17 @@
 // The fold on phones: one canvas, so there are no separate layers for the graphics chip to drop (the DOM device did).
 // It draws the same geometry as cntr.css with screenshots of the app; the live device takes over at each rest.
 const HALF = 464, H = 664, PERSPECTIVE = 3200, STRIPS = 28;
-const SRC = { closed: '../cntr/fold-closed.webp', dark: '../cntr/fold-open.webp', light: '../cntr/fold-open-light.webp' };
+// Each screen before and after the page's one sample sale, so the picture matches the live app at both ends
+const NAMES = ['closed', 'open', 'open-light'].flatMap((name) => [name, `${name}-sold`]);
 
 export function createFoldCanvas(after) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2;pointer-events:none;display:none';
+  canvas.style.cssText = 'position:fixed;left:0;top:0;z-index:2;pointer-events:none;display:none';
   after.after(canvas);
   const g = canvas.getContext('2d');
   const shots = {};
-  for (const [name, url] of Object.entries(SRC)) {
+  for (const name of NAMES) {
     const img = new Image();
     img.onload = () => {
       // out of focus = a twelfth of the size, stretched back
@@ -19,7 +20,7 @@ export function createFoldCanvas(after) {
       small.getContext('2d').drawImage(img, 0, 0, small.width, small.height);
       shots[name] = { img, small };
     };
-    img.src = url;
+    img.src = `../cntr/fold-${name}.webp`;
   }
 
   // How far a rounded corner of radius r pulls the edge in, at distance d along a side running from a to b
@@ -74,12 +75,14 @@ export function createFoldCanvas(after) {
   }
 
   return {
-    get ready() { return !!(shots.closed && shots.dark && shots.light); },
+    get ready() { return NAMES.every((name) => shots[name]); },
     // u: 0 closed, 1 flat. x, y: where the middle of the visible device goes; left: its visible left edge, in mock pixels
-    draw({ u, x, y, scale, roll, turn, left, blur, light }) {
+    draw({ u, x, y, scale, roll, turn, left, blur, light, sold }) {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      // Sized from innerWidth/innerHeight, the numbers the device is placed with: 100vh is taller while a phone shows its address bar
+      canvas.style.width = `${innerWidth}px`; canvas.style.height = `${innerHeight}px`;
       canvas.style.display = 'block';
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, innerWidth, innerHeight);
@@ -87,14 +90,15 @@ export function createFoldCanvas(after) {
       g.rotate((roll * Math.PI) / 180);
       g.scale(scale * Math.cos((turn * Math.PI) / 180), scale);
       g.translate(-(left + 928) / 2, -H / 2);
-      const open = light ? shots.light : shots.dark;
+      const state = sold ? '-sold' : '';
+      const open = shots[`${light ? 'open-light' : 'open'}${state}`];
       const angle = Math.PI * u;
       // The half that stays: the right of the inner screen
       slab(0, HALF, '#0b0b0c');
       screen(open, 0, 0, 445, 19, 626, 890, (d) => 445 + d, blur);
       // The half that swings: the cover screen in front, the left of the inner screen behind
       slab(angle, HALF, '#0b0b0c');
-      if (u < 0.5) screen(shots.closed, angle, 14, 450, 14, 636, 436, (d) => d - 14, blur, 14);
+      if (u < 0.5) screen(shots[`closed${state}`], angle, 14, 450, 14, 636, 436, (d) => d - 14, blur, 14);
       else screen(open, angle, 0, 445, 19, 626, 890, (d) => 445 - d, blur);
     },
     hide() { canvas.style.display = 'none'; },

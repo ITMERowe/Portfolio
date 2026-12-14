@@ -102,7 +102,7 @@ function fold(u, a, b, e, flight) {
   if (u > 0.001 && !flat) {
     cancelAnimationFrame(landing); // only a new move may: a second draw at rest used to leave the canvas up for good
     phone.style.visibility = 'hidden';
-    canvasFold.draw({ u, x, y, left, scale: k * (1 + air * flight.grow), roll: air * flight.roll, turn: air * flight.turn, blur: blur / 18, light: isLight() });
+    canvasFold.draw({ u, x, y, left, scale: k * (1 + air * flight.grow), roll: air * flight.roll, turn: air * flight.turn, blur: blur / 18, light: isLight(), sold: done.sold });
   } else if (phone.style.visibility) {
     phone.style.visibility = '';
     // the canvas stays on top for two more frames, while the live device paints under it

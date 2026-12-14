@@ -29,8 +29,14 @@ function keepCurrent(storage, now) {
   storage.setItem('cntrLiveEvent', JSON.stringify({ ...live, startedAt: move(live.startedAt), dayBreaks: live.dayBreaks.map(move) }));
 }
 
+// Raised when the sample changes: an older sample is replaced, a visitor's own event never
+const VERSION = '2';
+
 export function seed(storage, now) {
-  if (storage.getItem('cntrProducts') !== null) return keepCurrent(storage, now);
+  const sample = JSON.parse(storage.getItem('cntrLiveEvent'))?.id === 'sample-live';
+  if (storage.getItem('cntrProducts') !== null && (!sample || storage.getItem('cntrPage.seed') === VERSION)) return keepCurrent(storage, now);
+  storage.setItem('cntrPage.seed', VERSION);
+  storage.setItem('cntrPage.sold', '0');
   const today = now.getTime() - 60_000; // just before now, so they count as today's sales
   const past = now.getTime() - 14 * 86_400_000;
   const put = (key, value) => storage.setItem(key, JSON.stringify(value));
