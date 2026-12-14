@@ -24,7 +24,7 @@ const FLIGHT = [
   { x: 0, y: 0, turn: 0, roll: 0, grow: 0 },        // theme change: the device holds still
   { x: 0, y: 0, turn: 26, roll: 11, grow: -0.04 }, // closing: rolls as it folds shut
 ];
-// A phone's GPU drops blocks of a live screen turned in 3D, so phones fade between folded and open instead
+// A phone's GPU can't redraw blur and lighting on a turning screen in time: blocks of the page drop out
 const phoneGpu = matchMedia('(pointer: coarse)').matches;
 const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 // Each part's ground while the app is dark. While the app is light, every part is on the neutral ground.
@@ -58,10 +58,6 @@ function matchApp() {
 // u: 0 closed, 1 flat. One live screen: it rides the cover to 90 degrees while blurring into the app's colour,
 // swaps to the inner size while the cover is edge-on and the colour is solid, then is revealed behind the cover and focuses.
 function fold(u, a, b, e, flight) {
-  if (phoneGpu) {
-    phone.style.opacity = Math.abs(u - 0.5) * 2; // gone at the middle, where the shape and the app's layout swap
-    u = Math.round(u);
-  }
   const angle = Math.PI * u;
   const inner = u >= 0.5;
   const fromMiddle = Math.abs(u - 0.5) * 2;
@@ -70,13 +66,12 @@ function fold(u, a, b, e, flight) {
   const reach = (half) => (half * Math.cos(angle) * PERSPECTIVE) / (PERSPECTIVE - half * Math.sin(angle));
   const left = HALF - Math.max(spine, -reach(HALF)); // the visible left edge, in mock pixels
   const k = lerp(a.k, b.k, e);
-  const air = phoneGpu ? 0 : Math.sin(Math.PI * e);
+  const air = Math.sin(Math.PI * e);
   const wide = innerWidth > innerHeight ? 1 : 0; // upright screens have no room to travel sideways
   const x = lerp(a.cx, b.cx, e) + wide * air * flight.x * innerWidth;
   const y = lerp(a.y, b.y, e) + (H * k) / 2 + air * flight.y * innerHeight;
   // Turned and scaled about the middle of what is visible
-  const tilt = phoneGpu ? '' : `perspective(2400px) rotateY(${air * flight.turn}deg) rotate(${air * flight.roll}deg)`;
-  phone.style.transform = `translate(${x}px, ${y}px) ${tilt} scale(${k * (1 + air * flight.grow)}) translate(${-(left + OPEN_W) / 2}px, ${-H / 2}px)`;
+  phone.style.transform = `translate(${x}px, ${y}px) perspective(2400px) rotateY(${air * flight.turn}deg) rotate(${air * flight.roll}deg) scale(${k * (1 + air * flight.grow)}) translate(${-(left + OPEN_W) / 2}px, ${-H / 2}px)`;
   if (u > 0.001 && !flat) matchApp();
   if (phone.classList.contains('inner') !== inner) {
     phone.classList.toggle('inner', inner);
@@ -93,7 +88,7 @@ function fold(u, a, b, e, flight) {
   screen.style.transform = inner ? '' : turn; // '' falls back to translateZ(0) in cntr.css
   screen.style.clipPath = `inset(0 0 0 ${inner && !flat ? SCREEN_HALF + reach(SCREEN_HALF) : 0}px)`; // never removed: that repaints
   const blur = 18 * (1 - smooth(0.1, 0.9, fromMiddle));
-  app.style.filter = blur > 0.1 ? `blur(${blur}px)` : '';
+  app.style.filter = blur > 0.1 && !phoneGpu ? `blur(${blur}px)` : ''; // phones: the veil alone hides the swap
   const set = (name, value) => phone.style.setProperty(name, value);
   set('--glare', `${50 - 45 * air * Math.sign(flight.turn)}%`); // the reflection slides as the device turns
   set('--veil', 1 - smooth(0.06, 0.34, fromMiddle));
