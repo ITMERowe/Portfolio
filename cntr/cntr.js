@@ -25,8 +25,6 @@ const FLIGHT = [
   { x: 0, y: 0, turn: 0, roll: 0, grow: 0 },        // theme change: the device holds still
   { x: 0, y: 0, turn: 26, roll: 11, grow: -0.04 }, // closing: rolls as it folds shut
 ];
-// A phone's GPU can't redraw blur and lighting on a turning screen in time: blocks of the page drop out
-const phoneGpu = matchMedia('(pointer: coarse)').matches;
 const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 // Each part's ground while the app is dark. While the app is light, every part is on the neutral ground.
 const grounds = ['--brand', '--brand', '--brand', '--accent'].map((v) => rootStyle.getPropertyValue(v).trim());
@@ -90,10 +88,9 @@ function fold(u, a, b, e, flight) {
   cut.style.transform = `translate3d(${hidden}px, 0, 0)`;
   app.style.transform = `translate3d(${-hidden}px, 0, 0)`;
   const blur = 18 * (1 - smooth(0.1, 0.9, fromMiddle));
-  app.style.filter = blur > 0.1 && !phoneGpu ? `blur(${blur}px)` : ''; // phones: the veil alone hides the swap
+  app.style.filter = blur > 0.1 ? `blur(${blur}px)` : '';
   const set = (name, value) => phone.style.setProperty(name, value);
   set('--glare', `${50 - 45 * air * Math.sign(flight.turn)}%`); // the reflection slides as the device turns
-  set('--veil', 1 - smooth(0.06, 0.34, fromMiddle));
   set('--lit', 1 - 0.3 * Math.sin(angle));
   set('--sx', (OPEN_W - left) / SHUT_W);
   set('--crease', smooth(0.92, 1, u));
