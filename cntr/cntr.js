@@ -13,6 +13,7 @@ const n = panels.length;
 const rootStyle = getComputedStyle(root);
 const leaf = document.getElementById('leaf');
 const screen = document.getElementById('screen');
+const cut = document.getElementById('cut');
 const ripple = document.getElementById('ripple');
 // Mock geometry in its own pixels (cntr.css): open 928 x 664, closed 474, hinge at HALF
 const OPEN_W = 928, SHUT_W = 474, H = 664, HALF = 464, SCREEN_HALF = 445, PERSPECTIVE = 3200;
@@ -62,7 +63,7 @@ function fold(u, a, b, e, flight) {
   const inner = u >= 0.5;
   const fromMiddle = Math.abs(u - 0.5) * 2;
   const flat = u > 0.999;
-  const spine = 10 * (1 - smooth(0.85, 1, u));
+  const spine = 10;
   const reach = (half) => (half * Math.cos(angle) * PERSPECTIVE) / (PERSPECTIVE - half * Math.sin(angle));
   const left = HALF - Math.max(spine, -reach(HALF)); // the visible left edge, in mock pixels
   const k = lerp(a.k, b.k, e);
@@ -81,21 +82,20 @@ function fold(u, a, b, e, flight) {
     app.contentDocument?.querySelectorAll('.tile').forEach((el) => { el.style.gridColumn = el.style.gridRow = ''; });
     if (prefersReducedMotion()) screen.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
   }
-  phone.classList.toggle('flat', flat);
   leaf.classList.toggle('inside', inner);
-  const turn = u < 0.001 || flat ? '' : `perspective(${PERSPECTIVE}px) rotateY(${-180 * u}deg)`;
+  const turn = `perspective(${PERSPECTIVE}px) rotateY(${-180 * u}deg)`; // always set, so the layer is never dropped
   leaf.style.transform = turn;
   screen.style.transform = inner ? '' : turn; // '' falls back to translateZ(0) in cntr.css
-  screen.style.clipPath = `inset(0 0 0 ${inner && !flat ? SCREEN_HALF + reach(SCREEN_HALF) : 0}px)`; // never removed: that repaints
+  const hidden = inner && !flat ? SCREEN_HALF + reach(SCREEN_HALF) : 0; // the part of the inner screen still behind the cover
+  cut.style.transform = `translate3d(${hidden}px, 0, 0)`;
+  app.style.transform = `translate3d(${-hidden}px, 0, 0)`;
   const blur = 18 * (1 - smooth(0.1, 0.9, fromMiddle));
   app.style.filter = blur > 0.1 && !phoneGpu ? `blur(${blur}px)` : ''; // phones: the veil alone hides the swap
   const set = (name, value) => phone.style.setProperty(name, value);
   set('--glare', `${50 - 45 * air * Math.sign(flight.turn)}%`); // the reflection slides as the device turns
   set('--veil', 1 - smooth(0.06, 0.34, fromMiddle));
   set('--lit', 1 - 0.3 * Math.sin(angle));
-  set('--hr', `${8 * (1 - smooth(0.85, 1, u))}px`);
-  set('--spine', `${spine}px`);
-  set('--xl', `${left}px`);
+  set('--sx', (OPEN_W - left) / SHUT_W);
   set('--crease', smooth(0.92, 1, u));
 }
 
