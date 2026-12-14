@@ -1,3 +1,4 @@
+@import '../lib/download.css';
 @import '../lib/index.css';
 .disp { font-family:'Red Hat Display',system-ui,sans-serif; font-weight:900; letter-spacing:-.04em; line-height:.95; }
 h1, .final h2 { font-size:min(clamp(44px,9vw,190px),7.4svh); }

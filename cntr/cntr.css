@@ -1,3 +1,4 @@
+@import '../lib/download.css';
 @import '../lib/index.css';
 /* CNTR page. Structure follows DESIGN.md; the palette is the app's own (docs/DESIGN.md in the CNTR repo, dev). */
 :root {
@@ -93,6 +94,10 @@ html.js { background:var(--ground, var(--brand)); transition:background-color va
 .screen { position:absolute; left:478px; top:14px; width:436px; height:636px; border-radius:32px; overflow:hidden; background:var(--app-bg); transform-origin:-14px 50%; filter:brightness(var(--lit, 1)); }
 .phone.inner .screen { left:19px; top:19px; width:890px; height:626px; border-radius:27px; }
 .screen iframe { display:block; width:100%; height:100%; border:0; }
+/* Both stay on their own layer for the whole fold: dropping the layer when it lands flat blanks a phone's screen for a frame or two */
+.screen, .screen iframe { transform:translateZ(0); }
+/* Phones: no per-frame lighting or glare (cntr.js drops the blur there too) */
+@media (pointer: coarse) { .js .phone .base, .js .phone .leaf, .js .phone .screen { filter:none; } .js .screen::before { display:none; } }
 .screen::after { content:''; position:absolute; inset:0; background:var(--app-bg); opacity:var(--veil, 0); pointer-events:none; }
 /* Glass reflection: two soft diagonal bands. It slides as the device moves (--glare, set by cntr.js) and never takes taps. */
 .screen::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .055) 44%, rgb(255 255 255 / .015) 56%, transparent 57%, transparent 66%, rgb(255 255 255 / .03) 70%, transparent 78%) var(--glare, 50%) 0 / 220% 100%; }

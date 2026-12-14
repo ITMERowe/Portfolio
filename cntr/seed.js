@@ -17,8 +17,20 @@ function sales(start) {
   }).map((sale, i) => ({ ...sale, timestamp: new Date(start + i * 1000).toISOString() }));
 }
 
+// The app offers to end an event whose last sale is over 3 days old. A returning visitor's sample event moves up to now instead.
+function keepCurrent(storage, now) {
+  const read = (key) => JSON.parse(storage.getItem(key));
+  const live = read('cntrLiveEvent'), list = read('cntrSales');
+  if (live?.id !== 'sample-live' || !list?.length) return;
+  const shift = now.getTime() - 60_000 - Math.max(...list.map((sale) => Date.parse(sale.timestamp)));
+  if (shift < 86_400_000) return; // still the same day or so
+  const move = (time) => new Date(Date.parse(time) + shift).toISOString();
+  storage.setItem('cntrSales', JSON.stringify(list.map((sale) => ({ ...sale, timestamp: move(sale.timestamp) }))));
+  storage.setItem('cntrLiveEvent', JSON.stringify({ ...live, startedAt: move(live.startedAt), dayBreaks: live.dayBreaks.map(move) }));
+}
+
 export function seed(storage, now) {
-  if (storage.getItem('cntrProducts') !== null) return;
+  if (storage.getItem('cntrProducts') !== null) return keepCurrent(storage, now);
   const today = now.getTime() - 60_000; // just before now, so they count as today's sales
   const past = now.getTime() - 14 * 86_400_000;
   const put = (key, value) => storage.setItem(key, JSON.stringify(value));

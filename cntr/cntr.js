@@ -24,6 +24,8 @@ const FLIGHT = [
   { x: 0, y: 0, turn: 0, roll: 0, grow: 0 },        // theme change: the device holds still
   { x: 0, y: 0, turn: 26, roll: 11, grow: -0.04 }, // closing: rolls as it folds shut
 ];
+// A phone's GPU can't redraw blur and lighting on a turning screen in time: blocks of the page drop out
+const phoneGpu = matchMedia('(pointer: coarse)').matches;
 const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 // Each part's ground while the app is dark. While the app is light, every part is on the neutral ground.
 const grounds = ['--brand', '--brand', '--brand', '--accent'].map((v) => rootStyle.getPropertyValue(v).trim());
@@ -73,6 +75,7 @@ function fold(u, a, b, e, flight) {
   if (u > 0.001 && !flat) matchApp();
   if (phone.classList.contains('inner') !== inner) {
     phone.classList.toggle('inner', inner);
+    stillTabbar(); // the app's tab pill would otherwise stretch from the bottom bar into the side rail
     // App bug (dev, src/ui/masonry.ts): tiles keep column 2 when the screen narrows, which keeps that column alive.
     // Clearing their placement lets the app lay them out again.
     app.contentDocument?.querySelectorAll('.tile').forEach((el) => { el.style.gridColumn = el.style.gridRow = ''; });
@@ -82,10 +85,10 @@ function fold(u, a, b, e, flight) {
   leaf.classList.toggle('inside', inner);
   const turn = u < 0.001 || flat ? '' : `perspective(${PERSPECTIVE}px) rotateY(${-180 * u}deg)`;
   leaf.style.transform = turn;
-  screen.style.transform = inner ? '' : turn;
-  screen.style.clipPath = inner && !flat ? `inset(0 0 0 ${SCREEN_HALF + reach(SCREEN_HALF)}px)` : '';
+  screen.style.transform = inner ? '' : turn; // '' falls back to translateZ(0) in cntr.css
+  screen.style.clipPath = `inset(0 0 0 ${inner && !flat ? SCREEN_HALF + reach(SCREEN_HALF) : 0}px)`; // never removed: that repaints
   const blur = 18 * (1 - smooth(0.1, 0.9, fromMiddle));
-  app.style.filter = blur > 0.1 ? `blur(${blur}px)` : '';
+  app.style.filter = blur > 0.1 && !phoneGpu ? `blur(${blur}px)` : ''; // phones: the veil alone hides the swap
   const set = (name, value) => phone.style.setProperty(name, value);
   set('--glare', `${50 - 45 * air * Math.sign(flight.turn)}%`); // the reflection slides as the device turns
   set('--veil', 1 - smooth(0.06, 0.34, fromMiddle));
@@ -97,6 +100,17 @@ function fold(u, a, b, e, flight) {
 }
 
 let last = -1;
+
+// The app's tab bar moves between bottom and side when the screen resizes; it jumps there instead of animating
+let tabbarStill = 0;
+function stillTabbar() {
+  const doc = app.contentDocument;
+  if (!doc?.head) return;
+  const style = doc.getElementById('cntrPageStill') ?? doc.head.appendChild(Object.assign(doc.createElement('style'), { id: 'cntrPageStill' }));
+  style.textContent = '.tabbar, .tabbar * { transition: none !important; animation: none !important; }';
+  clearTimeout(tabbarStill);
+  tabbarStill = setTimeout(() => { style.textContent = ''; }, 600);
+}
 
 // ---- The page and the device share one theme ----
 const neutral = rootStyle.getPropertyValue('--neutral').trim();

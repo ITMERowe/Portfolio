@@ -13,12 +13,13 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="bar"><span class="lead"><a class="btn home" href="../home/">&larr; Home</a><span class="disp" data-type="programming">Programming</span></span><a class="btn" href="https://github.com/ITMERowe/TYPR/releases/latest" rel="noopener">Download TYPR</a></header>
+<header class="bar"><span class="lead"><a class="btn home" href="../home/">&larr; Home</a><span class="disp" data-type="programming">Programming</span></span><a class="btn" href="https://github.com/ITMERowe/TYPR/releases/download/v1.1.1/TYPR-Setup-1.1.1-win-x64.exe" data-repo="ITMERowe/TYPR" data-asset="Setup">Download TYPR</a></header>
 
 <main>
   <section class="panel cover" data-at="0">
     <h1 class="disp">Types where<br>paste can't.<span>Free. Offline. Windows 10/11.</span></h1>
-    <a class="btn dl" href="https://github.com/ITMERowe/TYPR/releases/latest" rel="noopener">Download TYPR for Windows</a>
+    <a class="btn dl" href="https://github.com/ITMERowe/TYPR/releases/download/v1.1.1/TYPR-Setup-1.1.1-win-x64.exe" data-repo="ITMERowe/TYPR" data-asset="Setup">Download TYPR for Windows</a>
+    <button type="button" class="how" popovertarget="install">How to install</button>
 
     <div class="demo" id="demo">
       <div class="tpw" id="tpw"><div class="tp" id="tp" aria-label="Mock TYPR window">
@@ -118,15 +119,26 @@
     <div class="hero-shot" id="slot3" aria-hidden="true"></div>
     <footer>
       <p>Free, offline, MIT license. No telemetry, no network code, no clipboard. Not code-signed yet, so SmartScreen may warn on first run.</p>
-      <span class="acts"><a class="btn" href="https://github.com/ITMERowe/TYPR/releases/latest" rel="noopener">Download TYPR</a><a class="link" href="https://github.com/ITMERowe/TYPR/blob/main/docs/TECHNICAL.md" rel="noopener">Read the technical overview</a></span>
+      <span class="acts"><a class="btn" href="https://github.com/ITMERowe/TYPR/releases/download/v1.1.1/TYPR-Setup-1.1.1-win-x64.exe" data-repo="ITMERowe/TYPR" data-asset="Setup">Download TYPR</a><a class="link" href="https://github.com/ITMERowe/TYPR/blob/main/docs/TECHNICAL.md" rel="noopener">Read the technical overview</a></span>
     </footer>
   </section>
 </main>
 
+<div class="install" id="install" popover>
+  <h2>Install TYPR on Windows</h2>
+  <ol>
+    <li>Open the downloaded file, <b>TYPR-Setup…exe</b>.</li>
+    <li>Windows may say <b>Windows protected your PC</b>, because TYPR isn&rsquo;t code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+    <li>Follow the installer, then open TYPR.</li>
+  </ol>
+  <p>For Windows 10 and 11. Prefer not to install? <a href="https://github.com/ITMERowe/TYPR/releases/download/v1.1.1/TYPR-Portable-win-x64.exe" data-repo="ITMERowe/TYPR" data-asset="Portable">Get the portable version</a>.</p>
+  <button type="button" popovertarget="install" popovertargetaction="hide">Close</button>
+</div>
 <nav class="dots" id="dots" aria-label="Parts"></nav>
 <div id="track" aria-hidden="true"></div>
 <p class="sr" id="live" aria-live="polite"></p>
 <script type="module" src="./typr.js"></script>
+<script type="module" src="../lib/download.js"></script>
 <script type="module" src="../lib/go-home.js"></script>
 </body>
 </html>
