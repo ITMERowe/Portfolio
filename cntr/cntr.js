@@ -1,4 +1,4 @@
-// Four parts; one foldable running the real CNTR build (public/cntr/app, from main, 0.1.2) travels between them.
+// Four parts; one foldable running the real CNTR build (public/cntr/app, from the dev branch) travels between them.
 // An iPhone Duo-sized book fold: it opens for parts 2 and 3. The app's own breakpoints then give the side rail and two columns.
 import { createStepper, createIndicator, createLiquidPill, clamp01, lerp, easeInOutCubic, prefersReducedMotion } from '../lib/index.js';
 import { seed } from './seed.js';
@@ -232,7 +232,7 @@ function draw() {
   if (!step.moving) ind.set(s);
 }
 
-const step = createStepper({ stops: panels.map((_, i) => i / (n - 1)), ease: (t) => t, duration: (dp) => Math.min(2600, 700 + 2700 * dp), onStart: (i) => ind.set(i) });
+const step = createStepper({ stops: panels.map((_, i) => i / (n - 1)), ease: (t) => t, duration: (dp) => Math.min(1800, 500 + 1900 * dp), onStart: (i) => ind.set(i) });
 const ind = createIndicator(document.getElementById('dots'), { count: n, onSelect: (i) => step.goTo(i) });
 
 // Part 3: each button opens that screen by pressing the app's own tab

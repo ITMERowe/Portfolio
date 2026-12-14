@@ -41,7 +41,7 @@ function applyPanelShadow(mat, SU) {
 export function createRing(host, { reduced = false, onFront = () => {}, occluder = () => 0 } = {}) {
   const SU = { uPanel: { value: 0 }, uPlane: { value: 0 }, uPx: { value: 0 }, uOn: { value: 0 } };
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth <= innerHeight ? 1.5 : 2)); // phones: fewer pixels to redraw each frame
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const el = renderer.domElement;
   Object.assign(el.style, { display: 'block', width: '100%', height: '100%' });

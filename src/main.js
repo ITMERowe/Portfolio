@@ -49,6 +49,7 @@ function start() {
   const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('stage'), alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
   renderer.toneMapping = THREE.NeutralToneMapping; // the same view transform as the renders, so art colours match
+  renderer.debug.checkShaderErrors = !!import.meta.env?.DEV; // the check blocks until each shader has linked
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.BasicShadowMap; // raw depth, which the PCSS pass below needs
   const scene = new THREE.Scene();
@@ -81,9 +82,9 @@ function start() {
 
   // Card model
   const loader = new THREE.TextureLoader();
-  let dirty = true, loaded = 0;
+  let dirty = true, loaded = 0, warmed = false;
   const art = (url, then) => {
-    const t = loader.load(url, () => { then?.(); if (++loaded === 3) { warm(); document.documentElement.classList.add('ready'); } dirty = true; });
+    const t = loader.load(url, () => { then?.(); if (++loaded === 3) warm().then(() => { warmed = true; dirty = true; document.documentElement.classList.add('ready'); }); dirty = true; });
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
@@ -264,10 +265,11 @@ function start() {
   });
 
   // Compile every shader and upload every texture now, so nothing stalls the first time it scrolls into view.
-  function warm() {
+  async function warm() {
     exploded.visible = true;
-    renderer.compile(scene, camera);
+    const compiled = renderer.compileAsync(scene, camera); // links off the main thread, so the page stays responsive
     exploded.visible = false;
+    await compiled;
     for (const t of [frontArt, backArt, packArt, ...layers.map(l => l.tex)]) renderer.initTexture(t);
   }
 
@@ -494,6 +496,7 @@ function start() {
   };
   let p = target_p(), last = 0;
   renderer.setAnimationLoop(t => {
+    if (!warmed) return; // drawing earlier would compile every shader on the spot
     const dt = Math.min(t - last, 1000);
     last = t;
     const goal = target_p(), ease = 1 - Math.exp(-dt / 260);

@@ -147,7 +147,7 @@ let frame = 0;
 const schedule = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; part(); }); };
 
 // One gesture moves exactly one part; the drag-and-resize plays as the page travels (step.js)
-const step = createStepper({ stops: Array.from({ length: n }, (_, i) => i / (n - 1)), duration: (dp) => Math.min(4000, 7800 * dp), ease: (t) => t, onStart: (i) => ind.set(i) });
+const step = createStepper({ stops: Array.from({ length: n }, (_, i) => i / (n - 1)), duration: (dp) => Math.min(2800, 5400 * dp), ease: (t) => t, onStart: (i) => ind.set(i) });
 const goTo = (i, instant) => step.goTo(i, instant ? 0 : undefined);
 const ind = createIndicator($('dots'), { count: n, onSelect: goTo });
 // The four parts of the app light in turn on every device. Pointing at one takes over (a mouse hovers, a finger taps);

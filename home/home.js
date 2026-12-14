@@ -1,7 +1,6 @@
 // Home: one screen in two halves. Left: the person and the project types. Right: the projects as a draggable 3D arc of cards,
 // the selected one in front. Built on the library: liquid pill (types), motion.
 import { createLiquidPill, introOnce, prefersReducedMotion, clamp01 } from '../lib/index.js';
-import { createRing } from './ring.js';
 import { paintCard, edge, CW, CH } from './card.js';
 import { gridLayout } from '../work/layout.js';
 import { fitGrid, fillGrid } from '../work/grid.js';
@@ -53,7 +52,7 @@ if (!reduced) [...typesEl.querySelectorAll('b'), ...$('stats').querySelectorAll(
 });
 
 // ---------------- The card ring (right): cards bend around a vertical ring that turns by itself ----------------
-let ringApi = null, pinTimer = 0, cardsReady = null;
+let createRing = null, ringApi = null, pinTimer = 0, cardsReady = null; // createRing arrives after the text is on screen
 const hold = (ms) => { clearTimeout(pinTimer); if (ms) pinTimer = setTimeout(() => ringApi?.release(), ms); };
 const pinProject = (i, ms) => { select(i, { spinTo: false }); ringApi?.pinTo(i); hold(ms); }; // ms = 0: until released
 
@@ -73,6 +72,7 @@ function paintPlaceholder(k) {
 }
 // The first call builds the ring; later ones (a filter change) swap the cards on the same ring, animated (ring.setCards)
 function renderCards() {
+  if (!createRing) return; // not loaded yet: the first build takes whatever filter is current
   const painted = visible().map((p) => paintCard(p, () => ringApi?.touch(visible().indexOf(p))));
   cardsReady = Promise.all(painted.map((c) => c.ready));
   const real = painted.map((c) => c.canvas);
@@ -172,7 +172,7 @@ function openProject(p, x, y) {
   wipe.style.setProperty('--wy', `${y}px`);
   void wipe.offsetWidth; // start the circle at the tap, not slide its centre in from the middle
   wipe.classList.add('go'); // reduced motion: a short fade instead of the circle (home.css)
-  setTimeout(() => { location.href = p.href; }, reduced ? 200 : 560);
+  setTimeout(() => { location.href = p.href; }, reduced ? 200 : 460);
 }
 
 $('stats').addEventListener('click', (e) => {
@@ -251,16 +251,19 @@ function followHistory() {
 addEventListener('popstate', followHistory);
 
 select(0, { spinTo: false });
-const built = Promise.all([document.fonts.load("170px 'Bebas Neue'"), document.fonts.load("900 34px 'Red Hat Display'")]).catch(() => {}).then(renderCards);
+const built = Promise.all([document.fonts.load("170px 'Bebas Neue'"), document.fonts.load("900 34px 'Red Hat Display'")]).catch(() => {})
+  // three.js is heavy: let the text paint first, then fetch and build the ring
+  .then(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done))))
+  .then(() => import('./ring.js')).then((m) => { createRing = m.createRing; renderCards(); });
 // The reveal: once the cards are painted and on screen, the blue draws back to the info half, then fades off its text.
 async function reveal() {
   await Promise.race([built.then(() => cardsReady), new Promise((done) => setTimeout(done, 3000))]);
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   const cover = $('cover'), info = document.querySelector('.info').getBoundingClientRect();
   const end = innerWidth > innerHeight ? `inset(0 ${innerWidth - info.right}px 0 0)` : `inset(0 0 ${innerHeight - info.bottom}px 0)`;
-  await cover.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: end }], { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished;
+  await cover.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: end }], { duration: 550, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished;
   introOnce(1400);
-  await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease-out', fill: 'forwards' }).finished;
+  await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: 'ease-out', fill: 'forwards' }).finished;
   document.documentElement.classList.remove('arriving');
   cover.getAnimations().forEach((a) => a.cancel());
 }

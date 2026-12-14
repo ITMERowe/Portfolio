@@ -9,7 +9,7 @@ const STOPS = [0, 0.34, 0.705, 1];
 const gl = root.classList.contains('gl');
 
 // A fall plays over the whole move: 0.9 s plus 2 s per unit of scroll position (about 1.5 s for a fall, 2.2 s at most)
-const step = gl ? createStepper({ stops: STOPS, duration: (dp) => Math.min(2200, 900 + 2000 * dp), ease: easeInOutSine, onStart: (i) => ind.set(i) }) : null;
+const step = gl ? createStepper({ stops: STOPS, duration: (dp) => Math.min(1600, 650 + 1400 * dp), ease: easeInOutSine, onStart: (i) => ind.set(i) }) : null;
 
 const ind = createIndicator(dots, {
   count: panels.length,

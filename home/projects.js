@@ -32,16 +32,16 @@ export const projects = [
   },
 ];
 
-// The left half of the home. DRAFT: fields listed in `placeholders` are made up or lorem ipsum, to be replaced by you.
+// The left half of the home. DRAFT: fields listed in `placeholders` are made up, to be replaced by you.
 // The dev console lists them while any remain. Real (from the repos): the handle, the links, the focus and the stack.
 export const profile = {
   name: 'ITMERowe',
   statement: 'Small tools, careful graphics.', // PLACEHOLDER
-  bio: 'I build small, careful tools and the graphics around them. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', // PLACEHOLDER
+  bio: 'I make things for my own needs that other people might need too, plus some work stuff.',
   stack: ['C#', '.NET 8', 'TypeScript', 'JavaScript', 'three.js', 'Vite', 'Capacitor', 'HTML', 'CSS'], // from the repos
   links: [
     { label: 'GitHub', href: 'https://github.com/ITMERowe' },
     { label: 'Linktree', href: 'https://qrkit.to/0XQ8P' },
   ],
-  placeholders: ['statement', 'bio'],
+  placeholders: ['statement'],
 };

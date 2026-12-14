@@ -4,6 +4,10 @@
   --brand:#1e1e1e; --neutral:#f3f3f3; --accent:#fd6e6e; --ink:#1e1e1e; --on-accent:#2b0d0d; --light:#e7e7e7;
   --bar-btn-bg:var(--accent); --bar-btn-fg:var(--on-accent); --pill-line:rgb(255 255 255 / .16); --dots-color:var(--light);
 }
+/* The embedded app's own copy of the body font, so it downloads once for the page and the app */
+@font-face { font-family:'Plus Jakarta Sans'; font-weight:500; font-style:normal; font-display:block; src:url('/cntr/app/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Plus Jakarta Sans'; font-weight:700; font-style:normal; font-display:block; src:url('/cntr/app/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Plus Jakarta Sans'; font-weight:800; font-style:normal; font-display:block; src:url('/cntr/app/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { background:var(--brand); }
 body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-weight:500; color:var(--light); -webkit-font-smoothing:antialiased; }
@@ -22,6 +26,8 @@ h1 span { display:block; margin-top:.4em; font-size:max(.3em,16px); letter-spaci
 .slot { flex:1; min-height:0; }
 .phone, #track { display:none; }
 .note { color:#9d9d9d; }
+/* Cover download: the one loud button on part 1 */
+.cover .dl { align-self:flex-start; background:var(--accent); color:var(--on-accent); font-weight:800; }
 .facts { display:grid; gap:clamp(10px,2vh,24px); }
 dt, .tabs b { font-family:'Red Hat Display',sans-serif; font-weight:900; letter-spacing:-.03em; font-size:clamp(18px,2vw,32px); line-height:1.1; }
 dt { color:var(--accent); }

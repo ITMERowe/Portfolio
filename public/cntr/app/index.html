@@ -8,8 +8,8 @@
     <!-- Only the app's own files run or load; nothing goes to the network (inline style attributes are used). -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <title>CNTR</title>
-    <script type="module" crossorigin src="./assets/index-CuEYyUZd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BtVtCgSw.css">
+    <script type="module" crossorigin src="./assets/index-DcYYBoUu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BLGsR2-4.css">
   </head>
   <body>
     <div class="app">
@@ -17,6 +17,7 @@
         <div class="topbar-row">
           <h1 class="page-title brand" id="sellTitle" aria-label="CNTR">CNTR</h1>
           <div class="topbar-actions">
+            <button class="icon-btn icon-btn-soft" id="sellSearchBtn" type="button" aria-expanded="false" aria-controls="sellSearch" title="Search" data-i18n-title="search" aria-label="Search" data-i18n-aria="search"><i data-icon="search"></i></button>
             <button class="icon-btn icon-btn-soft" id="openProductEdit" type="button" title="Add product" data-i18n-title="add_product" aria-label="Add product" data-i18n-aria="add_product"><i data-icon="plus"></i></button>
             <button class="icon-btn icon-btn-soft" id="sellMenuBtn" type="button" aria-expanded="false" aria-controls="sellMenu" title="Sell options" data-i18n-title="sell_options" aria-label="Sell options" data-i18n-aria="sell_options"><i data-icon="more"></i></button>
             <div class="menu" id="sellMenu" hidden>
@@ -24,6 +25,13 @@
                 <span class="group-row-label"><span data-i18n="auto_sort">Sort by best sellers</span><small data-i18n="auto_sort_hint">Turn off to drag tiles into your own order</small></span>
                 <span class="switch">
                   <input type="checkbox" id="autoSortToggle" role="switch" />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </span>
+              </label>
+              <label class="group-row" for="soldOutLastToggle">
+                <span class="group-row-label"><span data-i18n="sold_last">Sold out last</span><small data-i18n="sold_last_hint">Sold-out tiles move to the bottom</small></span>
+                <span class="switch">
+                  <input type="checkbox" id="soldOutLastToggle" role="switch" />
                   <span class="switch-track" aria-hidden="true"></span>
                 </span>
               </label>
@@ -43,7 +51,13 @@
       <main class="content">
         <p class="storage-alert" id="storageAlert" role="alert" hidden></p>
         <section class="screen active" tabindex="-1" id="salesScreen">
+          <div class="sell-search" id="sellSearch" hidden>
+            <input class="input" id="sellSearchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search products" data-i18n-placeholder="search.placeholder" aria-label="Search products" data-i18n-aria="search.placeholder" />
+          </div>
+          <div class="type-chips" id="typeChips" role="group" aria-label="Categories" data-i18n-aria="category.categories" hidden></div>
+          <div class="type-chips bundle-pills" id="bundleSwitches" role="group" aria-label="Bundle" data-i18n-aria="bundle.title" hidden><span class="bundle-pills-label"></span></div>
           <div class="sales-grid" id="grid"></div>
+          <p class="search-none" id="searchNone" role="status" data-i18n="search.none" hidden>No product matches.</p>
         </section>
 
         <section class="screen" tabindex="-1" id="eventScreen">
@@ -79,7 +93,7 @@
               <button class="icon-btn" id="pastEventEditBtn" type="button" title="Edit event" data-i18n-title="edit_event" aria-label="Edit event" data-i18n-aria="edit_event"><i data-icon="pencil"></i></button>
             </div>
             <div class="stack" id="pastEventCard"></div>
-            <button class="btn btn-block btn-delete" id="pastEventDeleteBtn" type="button"><i data-icon="trash"></i><span data-i18n="delete_event">Delete event</span></button>
+            <button class="btn btn-block btn-delete hold-delete" id="pastEventDeleteBtn" type="button"><i data-icon="trash"></i><span data-i18n="delete_event">Delete event</span><span class="hold-fill" aria-hidden="true"><i data-icon="trash"></i><span data-i18n="hold.hint">Hold to delete</span></span></button>
             <div class="edit-bar" id="pastEventEditBar" hidden>
               <button type="button" class="btn btn-secondary" id="pastEventCancelBtn" data-i18n="cancel">Cancel</button>
               <button type="button" class="btn btn-primary" id="pastEventSaveBtn" data-i18n="save_changes">Save changes</button>
@@ -187,6 +201,7 @@
                   <div class="group-row"><span class="group-row-label" data-i18n="last_backup">Last backup</span><span class="about-value" id="lastBackupText">Never</span></div>
                   <button class="group-row group-link" id="exportBackupBtn" type="button"><span class="group-icon"><i data-icon="backup"></i></span><span class="group-row-label"><span data-i18n="export_backup">Export backup</span></span><i data-icon="chevron-right"></i></button>
                   <button class="group-row group-link" id="restoreBackupBtn" type="button"><span class="group-icon"><i data-icon="restore"></i></span><span class="group-row-label"><span data-i18n="restore_from_backup">Restore from backup</span><small data-i18n="replaces_all_data_on_this_phone">Replaces all data on this phone</small></span><i data-icon="chevron-right"></i></button>
+                  <button class="group-row group-link" id="importProductsBtn" type="button"><span class="group-icon"><i data-icon="package"></i></span><span class="group-row-label"><span data-i18n="import.title">Import products</span><small data-i18n="import.hint">Adds products and categories from a backup file</small></span><i data-icon="chevron-right"></i></button>
                 </div>
                 <input type="file" id="restoreFileInput" hidden />
               </section>
@@ -285,6 +300,11 @@
                   </div>
                 </div>
               </div>
+              <div class="form-col">
+              <div class="field" id="typeField">
+                <span class="field-label" id="typeLabel" data-i18n="category.category">Category</span>
+                <div class="type-chips type-chips-wrap" id="typeOptions" role="group" aria-labelledby="typeLabel"></div>
+              </div>
               <div class="group-body">
                 <label class="group-row" for="editGroupToggle">
                   <span class="group-row-label" data-i18n="product.group">Group with variants</span>
@@ -300,35 +320,100 @@
                   <input class="input input-lg" id="editName" maxlength="1000" type="text" placeholder="Product name" data-i18n-placeholder="product_name" autocomplete="off" />
                 </label>
                 <div class="field-row">
-                  <label class="field">
+                  <label class="field" id="editPriceField">
                     <span class="field-label" id="editPriceLabel">Price</span>
                     <input class="input" id="editPrice" type="text" inputmode="decimal" autocomplete="off" />
                   </label>
                   <label class="field">
                     <span class="field-label" id="editCostLabel">Cost</span>
-                    <input class="input" id="editCost" type="text" inputmode="decimal" autocomplete="off" />
+                    <input class="input" id="editCost" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
                   </label>
                 </div>
+                <label class="field" id="stockField" hidden>
+                  <span class="field-label" data-i18n="stock.stock">Stock</span>
+                  <input class="input" id="editStock" type="text" inputmode="numeric" autocomplete="off" />
+                </label>
               </div>
               <label class="field reveal" id="groupNameField" hidden>
-                <span class="field-label" data-i18n="product.groupName">Group name</span>
+                <span class="field-label" id="groupNameLabel">Group name</span>
                 <input class="input input-lg" id="editGroup" maxlength="1000" type="text" placeholder="e.g. Poster" data-i18n-placeholder="product.groupPlaceholder" autocomplete="off" />
               </label>
-              <div class="field">
+              </div>
+              <div class="form-col">
+              <div class="field" id="paymentsField">
                 <span class="field-label" id="editPaymentsLabel" data-i18n="payment_methods_pick_1_or_2">Payment methods · pick 1 or 2</span>
                 <div class="payment-options" id="editPayments" role="group" aria-labelledby="editPaymentsLabel"></div>
               </div>
               <div class="field variants reveal" id="variantsField" hidden>
-                <div class="variant-row variant-head" aria-hidden="true">
-                  <span class="field-label" data-i18n="product.variant">Variant</span>
-                  <span class="field-label" id="variantPriceLabel">Price</span>
-                  <span class="field-label" id="variantCostLabel">Cost</span>
-                </div>
+                <p class="field-hint variant-hint" data-i18n="product.dragHint">Hold a card to move it.</p>
                 <div class="variant-list" id="editVariants"></div>
                 <button class="btn btn-secondary add-variant" id="addVariantBtn" type="button"><i data-icon="plus"></i><span data-i18n="product.addVariant">Add variant</span></button>
               </div>
+              </div>
               <button class="btn btn-primary btn-block" id="saveProductBtn" type="button" data-i18n="save">Save</button>
               <button class="btn btn-block btn-delete hold-delete" id="removeProductBtn" type="button" title="Hold to delete product" data-i18n-title="product.holdDelete" aria-label="Hold to delete product" data-i18n-aria="product.holdDelete"><i data-icon="trash"></i><span data-i18n="hold.hint">Hold to delete</span><span class="hold-fill" aria-hidden="true"><i data-icon="trash"></i><span data-i18n="hold.hint">Hold to delete</span></span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" tabindex="-1" id="categoryEditScreen">
+          <div class="page">
+            <div class="page-header">
+              <button class="icon-btn back-btn" id="closeCategoryBtn" type="button" title="Back" data-i18n-title="back" aria-label="Back" data-i18n-aria="back"><i data-icon="arrow-left"></i></button>
+              <h1 class="page-title" id="categoryEditTitle">Category</h1>
+            </div>
+            <div class="form">
+              <div class="form-col">
+              <label class="field">
+                <span class="field-label" data-i18n="name">Name</span>
+                <input class="input input-lg" id="categoryName" maxlength="100" type="text" placeholder="e.g. Poster" data-i18n-placeholder="category.namePlaceholder" autocomplete="off" />
+              </label>
+              <div class="field">
+                <span class="field-label" data-i18n="color">Color</span>
+                <div id="categoryColorSlot"></div>
+              </div>
+              <div class="field field-inline">
+                <span class="field-label" id="categoryCountingLabel" data-i18n="category.counting">Counting</span>
+                <div class="type-chips type-chips-wrap" id="categoryCounting" role="group" aria-labelledby="categoryCountingLabel">
+                  <button class="type-chip" type="button" data-value="simple" data-i18n="category.simple">Simple</button>
+                  <button class="type-chip" type="button" data-value="stock" data-i18n="category.stock">Stock</button>
+                </div>
+              </div>
+              <div class="field field-inline">
+                <span class="field-label" id="categoryPricingLabel" data-i18n="category.pricing">Pricing</span>
+                <div class="type-chips type-chips-wrap" id="categoryPricing" role="group" aria-labelledby="categoryPricingLabel">
+                  <button class="type-chip" type="button" data-value="category" data-i18n="category.onePrice">One price</button>
+                  <button class="type-chip" type="button" data-value="product" data-i18n="category.perProduct">Per product</button>
+                </div>
+              </div>
+              </div>
+              <div class="form-col">
+              <div class="field-row reveal" id="categoryPriceField" hidden>
+                <label class="field">
+                  <span class="field-label" id="categoryPriceLabel">Price</span>
+                  <input class="input" id="categoryPrice" type="text" inputmode="decimal" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span class="field-label" id="categoryCostLabel">Cost</span>
+                  <input class="input" id="categoryCost" type="text" inputmode="decimal" autocomplete="off" />
+                </label>
+              </div>
+              <div class="field reveal" id="categoryBundleField" hidden>
+                <label class="group-row bundle-switch" for="categoryBundleOn">
+                  <span class="group-row-label" data-i18n="bundle.title">Bundle</span>
+                  <span class="switch">
+                    <input type="checkbox" id="categoryBundleOn" role="switch" />
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+                <div id="categoryBundleBody" hidden>
+                  <div id="categoryBundles"></div>
+                  <button class="btn btn-secondary add-variant" id="addBundleBtn" type="button"><i data-icon="plus"></i><span data-i18n="bundle.add">Add bundle</span></button>
+                </div>
+              </div>
+              </div>
+              <button class="btn btn-primary btn-block" id="saveCategoryBtn" type="button" data-i18n="save">Save</button>
+              <button class="btn btn-block btn-delete hold-delete" id="deleteCategoryBtn" type="button"><i data-icon="trash"></i><span data-i18n="category.delete">Delete category</span><span class="hold-fill" aria-hidden="true"><i data-icon="trash"></i><span data-i18n="hold.hint">Hold to delete</span></span></button>
             </div>
           </div>
         </section>
@@ -341,6 +426,60 @@
         <button class="tab" data-tab="historyScreen" type="button"><i data-icon="history"></i><span class="tab-label" data-i18n="history">History</span></button>
         <button class="tab" data-tab="settingsScreen" type="button"><i data-icon="settings"></i><span class="tab-label" data-i18n="settings">Settings</span></button>
       </nav>
+
+      <div class="sheet-overlay" id="addOverlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="addTitle" data-i18n="products.add">Add</h2>
+            <button type="button" class="icon-btn" id="addCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <button class="btn btn-primary btn-block" id="addProductChoice" type="button" data-i18n="add_product">Add product</button>
+          <button class="btn btn-secondary btn-block" id="addCategoryBtn" type="button" data-i18n="category.add">Add category</button>
+        </div>
+      </div>
+
+      <div class="sheet-overlay" id="variantOverlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="variantTitle">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="variantTitle"></h2>
+            <button type="button" class="icon-btn" id="variantCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <div id="variantList"></div>
+        </div>
+      </div>
+
+      <div class="sheet-overlay" id="restockOverlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="restockTitle">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="restockTitle">Restock</h2>
+            <button type="button" class="icon-btn" id="restockCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <label class="field">
+            <span class="field-label" data-i18n="stock.amount">How many to add</span>
+            <input class="input input-lg" id="restockInput" type="text" inputmode="numeric" autocomplete="off" />
+          </label>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-secondary" id="restockCancelBtn" data-i18n="cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="restockAddBtn" data-i18n="stock.add">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bundle-bar" id="bundleBar" role="region" aria-label="Bundle" data-i18n-aria="bundle.title" hidden></div>
+
+      <div class="sheet-overlay" id="moveCategoryOverlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="moveCategoryTitle" aria-describedby="moveCategoryText">
+          <div class="sheet-header">
+            <h2 class="sheet-title" id="moveCategoryTitle" data-i18n="category.moveTitle">Move products</h2>
+            <button type="button" class="icon-btn" id="moveCategoryCloseBtn" aria-label="Close" data-i18n-aria="close"><i data-icon="close"></i></button>
+          </div>
+          <p class="sheet-text" id="moveCategoryText"></p>
+          <div class="list list-card category-list" id="moveCategoryList"></div>
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-secondary" id="moveCategoryCancelBtn" data-i18n="cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
 
       <div class="sheet-overlay" id="saveModalOverlay">
         <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
