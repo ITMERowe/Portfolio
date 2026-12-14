@@ -99,8 +99,8 @@ function fold(u, a, b, e, flight) {
   set('--sx', (OPEN_W - left) / SHUT_W);
   set('--crease', smooth(0.92, 1, u));
   if (!canvasFold?.ready) return;
-  cancelAnimationFrame(landing);
   if (u > 0.001 && !flat) {
+    cancelAnimationFrame(landing); // only a new move may: a second draw at rest used to leave the canvas up for good
     phone.style.visibility = 'hidden';
     canvasFold.draw({ u, x, y, left, scale: k * (1 + air * flight.grow), roll: air * flight.roll, turn: air * flight.turn, blur: blur / 18, light: isLight() });
   } else if (phone.style.visibility) {
