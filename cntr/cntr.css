@@ -88,10 +88,10 @@ html.js { background:var(--ground, var(--brand)); transition:background-color va
 .leaf { transform-origin:0 50%; }
 /* Inner-screen placeholder, inside the frame: what shows before the live screen gets there (the leaf's is seen mirrored) */
 .base::before, .leaf.inside::before { content:''; position:absolute; inset:16px 16px 16px -3px; border-radius:0 27px 27px 0; background:var(--app-bg); }
-/* The inner screen as it looks out of focus: the Sell screen's blocks, as tiny pictures stretched up (which blurs them), so the inside is never a
+/* The inner screen as it looks out of focus: the Sell screen's blocks, as screenshots shrunk small and stretched up (which blurs them), so the inside is never a
    blank panel while it opens. The left half is drawn mirrored, as the leaf is seen from behind */
-.base::before { background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAABOCAYAAAB1/dXCAAABu0lEQVR42u2bMWrDQBBFDaq2cLVgWNjad1DrelsdwZAmAUHqxIXvoMoXUOUmVzDoHDpDaudP8gUCS62jFf/Dw8uMtMyTZRsV3mwWkNPpVAAHPAggElvvWN+NenP1oee5X7FZiKDjcCVIoCK2PrB+GPXm6kOv5H5uKYKeQ9WgAS2x9Zn186g3Vx96NffzSxEMvPI2XAd6Yusr69dRb64+9BruF5YiGHl7tRzyTmx9Y/026s3Vh17L/aLeQX0G9S2q30FFURRFURRFUZQcUr19F8ABDwKImRE4uzkUU4KOB5YggSozEmc3Bzcl6HlADRrQZkbD2c3BTwkGXgU7sAN9ZnSc3RzClGDkW93yhHtm9JzdHKIEJShBCUpQghKUoAQlKMEnCq7+cWndD7yv77ct2IMEjqDOjCNnN4ftg+Dl82V7+XjZg4T1Ea91VvzNnH4d4PIg+HUuPShBDRrQZkbD2c3BTwkGkHhgB/rM6Di7OYQpwQgqXg074Z4ZPWc3hyhBCUpQghKUoAQlKEEJSvCJgqt/XFr9A6/jbVryKlSZkTi7ObgpwYKSnrdrzIzA2c1BfwxRFEVRFEVR/i0/QNXExyY0Bm4AAAAASUVORK5CYII=") 0 0 / 100% 100% no-repeat, var(--app-bg); }
-.leaf.inside::before { background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAABOCAYAAAB1/dXCAAACZUlEQVR42u2aMYvUQBTHD7ZKcbCQKhC4bsEqdUA4EGxkKiFwVbrAFsngCIcnB8siCILHoqik8RPsh7DP5wieqIhYeIegrP8Hr0iT28zJJpP1PfgVe8zb+f92JpsMtwcHUlKda7lcToAHfBCAsCMB91DvxGVBjwPHQIGkI4p7qNdzWXAKIpCCBVh1ZME91DsVwQGvpxlvNdp2c2A6kvE2pf5Dl6+nE14JktOuC/osRwFKsN4hJc9D8/l9CQb8qdLkFah3SMXz0HyBCMoW3e1N+zb0f6P/h8eu2zCORzWp/73+aD0BHvBBAMIWAh7jjSFsMzBxBGKgQNKC4jHhkIIeh98Wthk4AveAASVYt1DymHhIQZ9DbwvbDPwQpPy6AnULFY9RQwoGvDLbwjYDz4Fmafr7poWaxyRDCoa8/baFbQY2zCgE934F+7kGP+bvpiAAYZ98zV/OfhTP4p/FeXJVPJ1f6zNzAxlQv/Rp/Fs/um/1LYrJIqBA0ieX+duTT/nr9HO+mn/JLzSEzQ1kQH0vnkfX+skdq/sgJktBCdYOQ/nMZf7m7rfiRWj1JIPGBahA7TAVS9JOszvwomHFb7JxmJpXkrZ3KIIiKIIiKIIiKIIiKIIiKIKOCO79cWk0B14QA7v/D344uzgGGTAOQ/kUmAG7HyGYV+fHIAPGYSifAjNgJ/jg/eMUlGDtMJTPgBj4toILUIHaYSqWVCCwFVzxm2wcpuaVTEAogiIogiIogiIogiIogiIogo4I7v1xae8PvBF/MonDKJYLgWcrOKVl52ZXoXw+yQH5zbaUlJSUlJSUlNQo6i9hn3Lx4nsVuQAAAABJRU5ErkJggg==") 0 0 / 100% 100% no-repeat, var(--app-bg); }
+.base::before { background:url('/cntr/fold-blur-right.webp') 0 0 / 100% 100% no-repeat, var(--app-bg); }
+.leaf.inside::before { background:url('/cntr/fold-blur-left.webp') 0 0 / 100% 100% no-repeat, var(--app-bg); }
 /* The closed spine */
 .base { box-shadow:calc(-1 * var(--spine, 10px)) 0 0 #1c1c1f; }
 /* Flat: one slab fades in over both halves, so no seam runs down the middle */
@@ -107,15 +107,7 @@ html.js { background:var(--ground, var(--brand)); transition:background-color va
 .screen, .cut, .screen iframe { transform:translateZ(0); }
 .screen { transition:opacity .18s; }
 /* Phones: no per-frame lighting or glare (cntr.js drops the blur there too) */
-/* Phones fold a light copy: while the device moves, the live app is hidden and only the frame and a soft picture of the
-   screen turn. A phone's graphics chip drops blocks of anything heavier */
-/* No will-change on the device: Chrome would then draw every layer at its full 928px size instead of the size on screen */
-@media (pointer: coarse) { .cut, .screen iframe { transform:none; } .js .slab { will-change:auto; } }
-.js .phone.lite .screen { visibility:hidden; opacity:0; transition:none; }
-.js .phone.lite::before { box-shadow:none; }
-.js .phone.lite .slab { visibility:hidden; }
-.js .phone.lite .crease { display:none; }
-@media (pointer: coarse) { .js .leaf:not(.inside)::before { content:''; position:absolute; left:11px; top:11px; width:436px; height:636px; border-radius:32px; background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAABQCAYAAABS6IaaAAADHElEQVR42u3bTWsTQRzH8YGc9rwQWMjZa88LXtyjLoLgCF76AspmYWs0LW3TWFcqVGNalUXwgSJ4GCgsBk9SPQQX9ib4EsY+SBH1ULSCrL+B/6lEUqKYnTgDHyiZ2XS/7GRuy9rtdgUssMGB2hAOrVXXVFhZB92gumEXfOBD+LRWXWOVOcymG40gATFEQmvVNXaZw6rgQQwpZEOktFZdU52ksB50aFtOlfY3OcJW3KQwtX66tL/JEZ5YH7bpyW2V9jdJW8WnG8hB/mU5fbf6H44J+9OxsbRUBQ9iSCEbpNtq9W+3Wtury8u9lZNtwfFuxdfNpv2m2XQhwt8JiEFezc1tvpif7zxdXIwQeJJDY7yHx0EUVcGDGFLIBvkYRb0Ps7Od940GR+BJjvnxHvc/w9ABHxLIQf5GTmvUWoeVfUxs2GF9ofYtnPOPwqtrR2Gj9yNsZIOoue/htQ7W88/1m1M7wYNaCTlgg8UOgrVTn+q3cLNx/KV+Y/NrfUUMouYQ1MH6aC9Yn8bFvIR8cFUk2w3und4LNhb2g3WxH3T7+8HdbLBuH0HbWN/bCe5v4WJRQglEKo5RpfogB6m5nFp8Ro9Q0EShOUkt3ISZMBNmwkYOm8zj/l3wzIMYUsg0l1KLxx7X37oQQQJCcwm1uGwm3PMghhQyzaXU4jEeHvqQQA5Sczm1+CqMg6CJQnOSWrgJM2EmzISNFnbxyi4HARIKzUlq4ezCUs5BgIRCc5JaODt/5wkHARIKzUlq4exccp2DAAmF5iS1cHb20SwHARIKzUlqMWEmzISZsNHDfEggpwmd5dTis8sPZzyIIYVMcym1eKzdveRCBAkIzSXU4rLnq2c8iCGFTHMptXjsZez6kEAOUnM5tfgqjIOgiUJzklq4CTNhJsyEjRw2sce9CxF9IDSXUIurwmoU59O21JlPLTUVZoENDkXqzKEWi5lhhhlmmGGGGWaYYcY/fq2kAhbY9IpJ7RiH5tSaik5hFgW49C4MP8anObXG0inMphuP6EUfcUxCc2qNrVPYsDec9Hqz6X8Im9itOLGHx9iP+19+uBBUngX/FgAAAABJRU5ErkJggg==") 0 0 / 100% 100% no-repeat, var(--app-bg); } }
+/* Phones: cntr.js draws the moving device on a canvas (fold-canvas.js); this one only rests, so no lighting or glare */
 @media (pointer: coarse) { .js .phone .base, .js .phone .leaf, .js .phone .screen { filter:none; } .js .cut::before { display:none; } }
 /* Glass reflection: two soft diagonal bands. It slides as the device moves (--glare, set by cntr.js) and never takes taps. */
 .cut::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .055) 44%, rgb(255 255 255 / .015) 56%, transparent 57%, transparent 66%, rgb(255 255 255 / .03) 70%, transparent 78%) var(--glare, 50%) 0 / 220% 100%; }
