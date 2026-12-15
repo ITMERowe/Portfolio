@@ -50,9 +50,9 @@ export function createFoldCanvas(after) {
   const Y = (y, s) => H / 2 + (y - H / 2) * s;
 
   // Rounded at the far end only: the hinge end is square, so the two halves meet without a gap
-  function slab(angle, to, fill) {
+  function slab(angle, to, fill, near) {
     const pts = hinged(angle, 0, to);
-    const edge = (d) => corner(d, -1e4, to, 46);
+    const edge = (d) => (near ? Math.max(corner(d, 0, to, near), corner(d, -1e4, to, 46)) : corner(d, -1e4, to, 46));
     g.beginPath();
     pts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p.x, Y(edge(p.d), p.s)));
     for (let i = pts.length - 1; i >= 0; i--) g.lineTo(pts[i].x, Y(H - edge(pts[i].d), pts[i].s));
@@ -74,8 +74,10 @@ export function createFoldCanvas(after) {
         const s = (a.s + b.s) / 2;
         const left = Math.min(a.x, b.x), wide = Math.abs(b.x - a.x);
         if (wide < 0.05) continue;
-        g.drawImage(img, Math.max(0, Math.min(x0, x1)) * kx, cut * ky, Math.abs(x1 - x0) * kx, (height - 2 * cut) * ky,
-          left, Y(top + cut, s), wide + 0.8, (height - 2 * cut) * s);
+        // whole source pixels, so neighbouring strips never sample a half-covered column (that drew faint seams)
+        const sx = Math.floor(Math.max(0, Math.min(x0, x1)) * kx), sw = Math.max(1, Math.ceil(Math.abs(x1 - x0) * kx));
+        g.drawImage(img, sx, cut * ky, Math.min(sw, img.width - sx), (height - 2 * cut) * ky,
+          left, Y(top + cut, s), wide + 1, (height - 2 * cut) * s);
       }
       g.globalAlpha = 1;
     };
@@ -104,11 +106,12 @@ export function createFoldCanvas(after) {
       const state = sold ? '-sold' : '';
       const open = shots[`${light ? 'open-light' : 'open'}${state}`];
       const angle = Math.PI * u;
+      const hinge = 8 * (1 - Math.min(1, Math.max(0, (u - 0.85) / 0.15)));
       // The half that stays: the right of the inner screen
-      slab(0, HALF, '#060606');
+      slab(0, HALF, '#060606', hinge);
       screen(open, 0, 0, 445, 19, 626, 890, (d) => 445 + d, blur);
       // The half that swings: the cover screen in front, the left of the inner screen behind
-      slab(angle, HALF, '#060606');
+      slab(angle, HALF, '#060606', hinge);
       if (u < 0.5) screen(shots[`closed${state}`], angle, 14, 450, 14, 636, 436, (d) => d - 14, blur, 14);
       else screen(open, angle, 0, 445, 19, 626, 890, (d) => 445 - d, blur);
     },
